@@ -55,6 +55,7 @@ export async function POST(req: Request) {
     fullName: form.get("fullName") ?? "",
     mobileNumber: form.get("mobileNumber") ?? "",
     location: form.get("location") ?? "",
+    expectedSalary: form.get("expectedSalary") ?? "",
     subjects: form.getAll("subjects").map(String),
   });
   if (!parsed.success) return validationError(parsed.error);
@@ -101,6 +102,7 @@ export async function POST(req: Request) {
         normalizedMobileNumber: normalized,
         location: tidyLocation(parsed.data.location),
         locationKey: tidyLocation(parsed.data.location).toLowerCase(),
+        expectedSalary: parsed.data.expectedSalary,
         subjects: parsed.data.subjects,
         subjectKeys: parsed.data.subjects.map((s) => s.toLowerCase()),
         cvUrl: uploaded.url,

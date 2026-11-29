@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, FileText, MapPin, Smartphone } from "lucide-react";
+import { ArrowRight, FileText, Globe, MapPin, Smartphone, Sparkles } from "lucide-react";
 import { getSettings } from "@/lib/data/settings";
 import { PublicShell } from "@/components/layout/public-shell";
 import { SocialFollow } from "@/components/layout/social";
-import { Button } from "@/components/ui/button";
 
 export const dynamic = "force-dynamic";
 
@@ -13,38 +12,80 @@ const points = [
   { icon: FileText, text: "Just your details, subjects and CV" },
 ];
 
+const steps = [
+  { title: "Submit once", text: "A few quick details, your expected salary and your CV." },
+  { title: "We review", text: "Our team keeps your profile on file." },
+  { title: "We call you", text: "When a matching tuition opens up." },
+];
+
 export default async function HomePage() {
   const settings = await getSettings();
   return (
     <PublicShell settings={settings}>
-      <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-4 pb-20 pt-10 text-center sm:pt-20">
-        <h1 className="text-[32px] font-semibold leading-[1.15] tracking-tight sm:text-5xl">
-          Teach with {settings.agencyName}
-        </h1>
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          We connect qualified tutors with students and families across Pokhara. Register once — we&apos;ll reach
-          out when a tuition opportunity suits you.
-        </p>
-        <Button asChild size="lg" className="mt-8 w-full sm:w-auto">
-          <Link href="/apply">
-            Register as a Tutor
-            <ArrowRight aria-hidden />
-          </Link>
-        </Button>
-        <ul className="mt-10 grid w-full gap-3 text-left sm:grid-cols-3">
-          {points.map((p) => (
-            <li key={p.text} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 shadow-card">
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
-                <p.icon className="size-4" aria-hidden />
-              </span>
-              <span className="text-sm text-foreground">{p.text}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-8 flex w-full justify-center text-left">
-          <SocialFollow />
+      <section className="hm pm-stage" aria-labelledby="home-title">
+        <div className="pm-glow" aria-hidden />
+        <div className="st-container">
+          <div className="hm__inner">
+            <p className="pm-eyebrow">
+              <Sparkles aria-hidden />
+              For tutors in Pokhara
+            </p>
+            <h1 id="home-title">
+              Teach with <span className="pm-hl">{settings.agencyName}</span>
+            </h1>
+            <p className="hm__lead">
+              We connect qualified tutors with students and families across Pokhara. Register once — we&apos;ll reach
+              out when a tuition opportunity suits you.
+            </p>
+            <div className="hm__actions">
+              <Link href="/apply" className="pm-btn pm-btn--primary">
+                Register as a Tutor
+                <ArrowRight aria-hidden />
+              </Link>
+              <a href="/website" className="pm-btn pm-btn--glass">
+                <Globe aria-hidden />
+                Visit our website
+              </a>
+            </div>
+            <ul className="hm__points">
+              {points.map((p) => (
+                <li key={p.text}>
+                  <span>
+                    <p.icon aria-hidden />
+                  </span>
+                  {p.text}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section className="hm-steps" aria-labelledby="steps-title">
+        <div className="st-container">
+          <div className="hm-steps__head">
+            <h2 id="steps-title">How it works</h2>
+            <p>Three simple steps from registering to your first tuition.</p>
+          </div>
+          <ol>
+            {steps.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="hm-steps__cta">
+            <Link href="/apply" className="pm-btn pm-btn--dark">
+              Start your registration
+              <ArrowRight aria-hidden />
+            </Link>
+          </div>
+          <div className="hm-social">
+            <SocialFollow />
+          </div>
+        </div>
+      </section>
     </PublicShell>
   );
 }

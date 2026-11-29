@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FileText, FileCheck2, Download, ChevronLeft, ChevronRight, SearchX, Inbox } from "lucide-react";
 import type { TutorRow } from "@/lib/data/tutors";
 import { formatMobile } from "@/lib/phone";
-import { formatBytes, formatDate } from "@/lib/utils";
+import { formatBytes, formatDate, formatNpr } from "@/lib/utils";
 import { PAGE_SIZE } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "./status-badge";
@@ -122,6 +122,7 @@ export function TutorsTable({
               <th scope="col" className="px-4 py-3 font-medium">Full name</th>
               <th scope="col" className="px-4 py-3 font-medium">Mobile</th>
               <th scope="col" className="px-4 py-3 font-medium">Location</th>
+              <th scope="col" className="whitespace-nowrap px-4 py-3 font-medium">Expected salary</th>
               <th scope="col" className="px-4 py-3 font-medium">Subjects</th>
               <th scope="col" className="px-4 py-3 font-medium">CV / Resume</th>
               <th scope="col" className="px-4 py-3 font-medium">Registered</th>
@@ -141,6 +142,9 @@ export function TutorsTable({
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 tabular text-foreground">{formatMobile(t.normalizedMobileNumber)}</td>
                 <td className="max-w-40 truncate px-4 py-3 text-foreground" title={t.location}>{t.location}</td>
+                <td className="whitespace-nowrap px-4 py-3 tabular text-foreground">
+                  {t.expectedSalary ? <>{formatNpr(t.expectedSalary)}<span className="text-muted-foreground">/mo</span></> : <span className="text-subtle-foreground">–</span>}
+                </td>
                 <td className="max-w-56 px-4 py-3"><SubjectTags subjects={t.subjects} /></td>
                 <td className="px-4 py-2"><CvLink t={t} /></td>
                 <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">{formatDate(t.createdAt)}</td>
@@ -166,6 +170,7 @@ export function TutorsTable({
               </div>
               <p className="mt-0.5 text-[13px] text-muted-foreground">
                 {formatMobile(t.normalizedMobileNumber)} · {t.location}
+                {t.expectedSalary ? <> · {formatNpr(t.expectedSalary)}/mo</> : null}
               </p>
               {t.subjects.length > 0 && (
                 <div className="mt-1.5">

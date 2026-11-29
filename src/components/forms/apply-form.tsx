@@ -28,6 +28,7 @@ const formSchema = applicationFieldsSchema.extend({
 });
 
 type FormValues = z.input<typeof formSchema>;
+type FormOutput = z.output<typeof formSchema>;
 
 export function ApplyForm() {
   const router = useRouter();
@@ -51,9 +52,9 @@ export function ApplyForm() {
     setValue,
     setError,
     formState: { errors },
-  } = useForm<FormValues>({
+  } = useForm<FormValues, unknown, FormOutput>({
     resolver: zodResolver(formSchema),
-    defaultValues: { fullName: "", mobileNumber: "", location: "", subjects: [], cv: null },
+    defaultValues: { fullName: "", mobileNumber: "", location: "", expectedSalary: "", subjects: [], cv: null },
     mode: "onTouched",
   });
 
@@ -82,7 +83,7 @@ export function ApplyForm() {
     setValue("cv", null, { shouldValidate: true });
   }
 
-  async function onSubmit(values: FormValues) {
+  async function onSubmit(values: FormOutput) {
     setServerError(null);
     setSubmitting(true);
     try {
@@ -90,6 +91,7 @@ export function ApplyForm() {
       body.set("fullName", values.fullName);
       body.set("mobileNumber", values.mobileNumber);
       body.set("location", values.location);
+      body.set("expectedSalary", String(values.expectedSalary));
       for (const s of values.subjects) body.append("subjects", s);
       body.set("cv", values.cv as File);
       body.set("website", (document.getElementById("website") as HTMLInputElement | null)?.value ?? "");
@@ -166,21 +168,44 @@ export function ApplyForm() {
         </div>
       </div>
 
-      <div className="sf-field">
-        <label className="sf-label" htmlFor="location">
-          Current location <span className="sf-req" aria-hidden>*</span>
-        </label>
-        <input
-          className="sf-input"
-          id="location"
-          autoComplete="address-level2"
-          placeholder="Example: Lakeside, Pokhara"
-          aria-required="true"
-          aria-invalid={!!errors.location}
-          aria-describedby={errors.location ? "location-error" : undefined}
-          {...register("location")}
-        />
-        <FieldMessage id="location-error" error={errors.location?.message} />
+      <div className="sf-row">
+        <div className="sf-field">
+          <label className="sf-label" htmlFor="location">
+            Current location <span className="sf-req" aria-hidden>*</span>
+          </label>
+          <input
+            className="sf-input"
+            id="location"
+            autoComplete="address-level2"
+            placeholder="Example: Lakeside, Pokhara"
+            aria-required="true"
+            aria-invalid={!!errors.location}
+            aria-describedby={errors.location ? "location-error" : undefined}
+            {...register("location")}
+          />
+          <FieldMessage id="location-error" error={errors.location?.message} />
+        </div>
+
+        <div className="sf-field">
+          <label className="sf-label" htmlFor="expectedSalary">
+            Expected salary <span className="sf-req" aria-hidden>*</span>
+          </label>
+          <div className="sf-prefixed">
+            <span className="sf-prefix" aria-hidden>Rs</span>
+            <input
+              className="sf-input"
+              id="expectedSalary"
+              inputMode="numeric"
+              autoComplete="off"
+              placeholder="e.g. 15000"
+              aria-required="true"
+              aria-invalid={!!errors.expectedSalary}
+              aria-describedby="expectedSalary-hint"
+              {...register("expectedSalary")}
+            />
+          </div>
+          <FieldMessage id="expectedSalary-hint" error={errors.expectedSalary?.message} hint="Per month, in rupees" />
+        </div>
       </div>
 
       <Controller

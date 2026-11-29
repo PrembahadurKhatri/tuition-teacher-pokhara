@@ -15,6 +15,8 @@ export type TutorRow = {
   mobileNumber: string;
   normalizedMobileNumber: string;
   location: string;
+  /** Expected monthly salary in NPR; null on applications made before the field existed. */
+  expectedSalary: number | null;
   subjects: string[];
   cvFileName: string;
   cvFileType: string;
@@ -38,6 +40,7 @@ function toRow(t: LeanTutor): TutorRow {
     mobileNumber: t.mobileNumber,
     normalizedMobileNumber: t.normalizedMobileNumber,
     location: t.location,
+    expectedSalary: typeof t.expectedSalary === "number" ? t.expectedSalary : null,
     subjects: t.subjects ?? [],
     cvFileName: t.cvFileName,
     cvFileType: t.cvFileType,
@@ -51,7 +54,7 @@ function toRow(t: LeanTutor): TutorRow {
 }
 
 const ROW_FIELDS =
-  "applicationId fullName mobileNumber normalizedMobileNumber location subjects cvFileName cvFileType cvFileSize cvUploadedAt status agreementAcceptedAt createdAt updatedAt";
+  "applicationId fullName mobileNumber normalizedMobileNumber location expectedSalary subjects cvFileName cvFileType cvFileSize cvUploadedAt status agreementAcceptedAt createdAt updatedAt";
 
 /** Parse a YYYY-MM-DD date as Nepal local midnight (UTC+05:45). */
 export function nepalDate(date: string, endOfDay = false) {
@@ -91,6 +94,10 @@ function sortFor(sort: TutorQuery["sort"]): Record<string, SortOrder> {
       return { fullName: 1, createdAt: -1 };
     case "name-desc":
       return { fullName: -1, createdAt: -1 };
+    case "salary-asc":
+      return { expectedSalary: 1, createdAt: -1 };
+    case "salary-desc":
+      return { expectedSalary: -1, createdAt: -1 };
     default:
       return { createdAt: -1 };
   }

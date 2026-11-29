@@ -40,7 +40,7 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/tutors/[id]">)
   const normalized = normalizeNepaliMobile(parsed.data.mobileNumber)!;
   const location = tidyLocation(parsed.data.location);
   const describe = () =>
-    `${tutor.fullName} · ${tutor.normalizedMobileNumber} · ${tutor.location} · ${(tutor.subjects ?? []).join(", ") || "no subjects"}`;
+    `${tutor.fullName} · ${tutor.normalizedMobileNumber} · ${tutor.location} · ${tutor.expectedSalary ? `Rs ${tutor.expectedSalary.toLocaleString("en-IN")}/month` : "no salary given"} · ${(tutor.subjects ?? []).join(", ") || "no subjects"}`;
   const before = describe();
 
   tutor.fullName = parsed.data.fullName.replace(/\s+/g, " ");
@@ -48,6 +48,7 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/tutors/[id]">)
   tutor.normalizedMobileNumber = normalized;
   tutor.location = location;
   tutor.locationKey = location.toLowerCase();
+  if ((tutor.expectedSalary ?? null) !== parsed.data.expectedSalary) tutor.expectedSalary = parsed.data.expectedSalary;
   if (JSON.stringify(tutor.subjects ?? []) !== JSON.stringify(parsed.data.subjects)) {
     tutor.subjects = parsed.data.subjects;
     tutor.subjectKeys = parsed.data.subjects.map((s) => s.toLowerCase());

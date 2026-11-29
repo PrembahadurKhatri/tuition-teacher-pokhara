@@ -21,6 +21,7 @@ export type DialogTutor = {
   fullName: string;
   normalizedMobileNumber: string;
   location: string;
+  expectedSalary?: number | null;
   subjects: string[];
   status: TutorStatus;
   applicationId: string;
@@ -172,6 +173,7 @@ export function EditTutorDialog({ tutor, open, onOpenChange }: DialogProps) {
         fullName: tutor.fullName,
         mobileNumber: tutor.normalizedMobileNumber,
         location: tutor.location,
+        expectedSalary: tutor.expectedSalary ? String(tutor.expectedSalary) : "",
         subjects: tutor.subjects ?? [],
       });
   }, [open, tutor, reset]);
@@ -211,6 +213,11 @@ export function EditTutorDialog({ tutor, open, onOpenChange }: DialogProps) {
             <Label htmlFor="edit-location">Current location</Label>
             <Input id="edit-location" aria-invalid={!!errors.location} {...register("location")} />
             <FieldError>{errors.location?.message}</FieldError>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="edit-salary">Expected salary (Rs per month)</Label>
+            <Input id="edit-salary" inputMode="numeric" placeholder="e.g. 15000" aria-invalid={!!errors.expectedSalary} {...register("expectedSalary")} />
+            <FieldError>{errors.expectedSalary?.message}</FieldError>
           </div>
           <div className="space-y-1.5">
             <Label id="edit-subjects-label" htmlFor="edit-subjects">Subjects</Label>

@@ -52,11 +52,39 @@ export const subjectsSchema = z
       .max(MAX_SUBJECTS, `You can add up to ${MAX_SUBJECTS} subjects`)
   );
 
+/** Expected monthly salary in NPR (whole rupees). Commas and spaces are ignored. */
+export const SALARY_MIN = 500;
+export const SALARY_MAX = 500000;
+const salaryNumber = z
+  .number({ error: "Enter the amount in numbers, e.g. 15000" })
+  .int("Enter a whole amount in rupees")
+  .min(SALARY_MIN, `Expected salary must be at least Rs ${SALARY_MIN.toLocaleString("en-IN")}`)
+  .max(SALARY_MAX, `Expected salary must be at most Rs ${SALARY_MAX.toLocaleString("en-IN")}`);
+const toSalary = (s: string) => {
+  const clean = s.replace(/[,\s]/g, "").replace(/^(rs\.?|npr)/i, "").replace(/\/-$/, "");
+  return clean === "" ? NaN : Number(clean);
+};
+
+export const salarySchema = z
+  .string({ error: "Expected salary is required" })
+  .trim()
+  .min(1, "Expected salary is required")
+  .transform(toSalary)
+  .pipe(salaryNumber);
+
+/** For admin edits: may be left empty (older applications have no amount). */
+export const optionalSalarySchema = z
+  .union([z.string(), z.number(), z.null()])
+  .optional()
+  .transform((v) => (v === null || v === undefined || (typeof v === "string" && v.trim() === "") ? null : typeof v === "number" ? v : toSalary(v)))
+  .pipe(salaryNumber.nullable());
+
 /** Text fields of the public application form (the CV file is validated separately). */
 export const applicationFieldsSchema = z.object({
   fullName: fullNameSchema,
   mobileNumber: mobileSchema,
   location: locationSchema,
+  expectedSalary: salarySchema,
   subjects: subjectsSchema,
 });
 
@@ -71,6 +99,7 @@ export const tutorUpdateSchema = z.object({
   fullName: fullNameSchema,
   mobileNumber: mobileSchema,
   location: locationSchema,
+  expectedSalary: optionalSalarySchema,
   subjects: subjectsSchema,
 });
 

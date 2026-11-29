@@ -13,6 +13,8 @@ const TutorSchema = new Schema(
     subjects: { type: [String], default: [] },
     // Lower-cased copies for case-insensitive search / grouping.
     subjectKeys: { type: [String], default: [] },
+    // Expected monthly salary in NPR, as entered by the tutor (null on older applications).
+    expectedSalary: { type: Number, min: 0, default: null },
     cvUrl: { type: String, required: true },
     cvPublicId: { type: String, required: true },
     cvFileName: { type: String, required: true, maxlength: 200 },

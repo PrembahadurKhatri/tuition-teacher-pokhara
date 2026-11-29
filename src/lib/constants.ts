@@ -15,6 +15,8 @@ export const SORT_OPTIONS = {
   oldest: "Oldest registration",
   "name-asc": "Name A–Z",
   "name-desc": "Name Z–A",
+  "salary-asc": "Expected salary: low to high",
+  "salary-desc": "Expected salary: high to low",
 } as const;
 
 export type SortOption = keyof typeof SORT_OPTIONS;

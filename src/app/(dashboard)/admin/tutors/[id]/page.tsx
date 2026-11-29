@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Download, FileText, ImageIcon, BookOpen, Hash, Phone, MapPin, CalendarDays, History, FileSignature } from "lucide-react";
+import { ArrowLeft, ExternalLink, Download, FileText, ImageIcon, BookOpen, Hash, Phone, MapPin, CalendarDays, History, FileSignature, Wallet } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { isObjectId } from "@/lib/api";
 import { getTutor, getTutorActivity } from "@/lib/data/tutors";
@@ -9,7 +9,7 @@ import { getTutorHires } from "@/lib/data/hires";
 import { getTutorAgreements } from "@/lib/data/agreements";
 import { HireRecords } from "@/components/tutors/hire-records";
 import { formatMobile } from "@/lib/phone";
-import { formatBytes, formatDateTime, initials } from "@/lib/utils";
+import { formatBytes, formatDateTime, formatNpr, initials } from "@/lib/utils";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/tutors/status-badge";
@@ -104,6 +104,13 @@ export default async function TutorProfilePage({ params }: PageProps<"/admin/tut
                   <Link href={`/admin/tutors?location=${encodeURIComponent(tutor.location)}`} className="hover:text-primary">
                     {tutor.location}
                   </Link>
+                </Detail>
+                <Detail icon={Wallet} label="Expected salary">
+                  {tutor.expectedSalary ? (
+                    <span className="tabular">{formatNpr(tutor.expectedSalary)} per month</span>
+                  ) : (
+                    <span className="font-normal text-muted-foreground">Not provided</span>
+                  )}
                 </Detail>
                 <Detail icon={BookOpen} label="Subjects">
                   {tutor.subjects.length ? (
