@@ -181,7 +181,15 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 .contact__facts dd { margin-top: 6px; font-size: 1.08rem; font-weight: 600; }
 .contact__facts a { text-decoration: none; }
 .contact__facts a:hover { color: var(--amber-400); }
+.contact__facts > div:has(.contact__mail) { grid-column: 1 / -1; }
 .contact__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* email */
+.contact__mail { overflow-wrap: anywhere; }
+.site-footer__mail { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 0.92rem; color: rgb(255 255 255 / 0.8); text-decoration: none; }
+.site-footer__mail svg { width: 15px; height: 15px; color: var(--amber-400); }
+.site-footer__mail:hover { color: var(--amber-400); }
+@media (max-width: 1100px) { .topbar__mail { display: none; } }
 
 /* footer */
 .site-footer { padding: 56px 0 96px; background: var(--navy-950); color: rgb(255 255 255 / 0.7); }
