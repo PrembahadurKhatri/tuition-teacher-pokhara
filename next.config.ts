@@ -7,7 +7,13 @@ import type { NextConfig } from "next";
 // to resolve across a root boundary unless that target is a registered root, so
 // next/package.json becomes invisible and the build fails. Register the real
 // location when (and only when) node_modules is actually a symlink.
-const nodeModules = path.join(process.cwd(), "node_modules");
+// Compare against the *resolved* project root: on cPanel `/home` is often a
+// symlink to `/home4`, so cwd and its realpath differ even when node_modules is
+// an ordinary directory. Comparing raw strings misfires there and enables the
+// workaround against a real directory, which breaks nested dependency
+// resolution (direct deps resolve, their dependencies do not).
+const projectRoot = fs.realpathSync(process.cwd());
+const nodeModules = path.join(projectRoot, "node_modules");
 let realNodeModules: string | null = null;
 try {
   const resolved = fs.realpathSync(nodeModules);
@@ -35,7 +41,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
   },
   turbopack: {
-    root: process.cwd(),
+    root: projectRoot,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
