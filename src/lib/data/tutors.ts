@@ -3,6 +3,7 @@ import type { QueryFilter, SortOrder } from "mongoose";
 import { connectDB } from "../mongodb";
 import { Tutor, type TutorDoc } from "@/models/Tutor";
 import { ActivityLog } from "@/models/ActivityLog";
+import { Hire } from "@/models/Hire";
 import { PAGE_SIZE, TUTOR_STATUSES, type TutorStatus } from "../constants";
 import { escapeRegex } from "../utils";
 import type { TutorQuery } from "../validations";
@@ -26,6 +27,9 @@ export type TutorRow = {
   agreementAcceptedAt: string | null;
   createdAt: string;
   updatedAt: string;
+  /** Hires / demo classes recorded for this tutor (list page only). */
+  hireCount?: number;
+  demoCount?: number;
 };
 
 export type TutorDetail = TutorRow & { adminNotes: string };
@@ -117,8 +121,26 @@ export async function listTutors(query: TutorQuery) {
       .lean<LeanTutor[]>(),
     Tutor.countDocuments(filter),
   ]);
+  // A tutor can be placed with several students: count their records.
+  const counts = new Map<string, { hires: number; demos: number }>();
+  if (items.length) {
+    const rows = await Hire.aggregate<{ _id: { tutor: unknown; kind: string | null }; n: number }>([
+      { $match: { tutorId: { $in: items.map((t) => t._id) } } },
+      { $group: { _id: { tutor: "$tutorId", kind: "$kind" }, n: { $sum: 1 } } },
+    ]);
+    for (const r of rows) {
+      const key = String(r._id.tutor);
+      const c = counts.get(key) ?? { hires: 0, demos: 0 };
+      if (r._id.kind === "demo") c.demos += r.n;
+      else c.hires += r.n;
+      counts.set(key, c);
+    }
+  }
   return {
-    items: items.map(toRow),
+    items: items.map((t) => {
+      const c = counts.get(String(t._id));
+      return { ...toRow(t), hireCount: c?.hires ?? 0, demoCount: c?.demos ?? 0 };
+    }),
     total,
     page,
     pageCount: Math.max(1, Math.ceil(total / PAGE_SIZE)),

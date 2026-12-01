@@ -25,6 +25,8 @@ export type DialogTutor = {
   subjects: string[];
   status: TutorStatus;
   applicationId: string;
+  hireCount?: number;
+  demoCount?: number;
 };
 
 async function send(url: string, method: string, body?: unknown) {
@@ -63,6 +65,8 @@ function StatusForm({ tutor, initial, onDone }: { tutor: DialogTutor; initial?: 
   // Hired and Demo always ask for the money details (also when re-selecting
   // the current status, e.g. a Hired tutor placed in a second tuition).
   const recordKind: RecordKind | null = status === "Hired" ? "hire" : status === "Demo" ? "demo" : null;
+  // Already Hired (or in Demo) and picking it again = another placement for another student.
+  const another = recordKind !== null && status === tutor.status;
 
   async function save() {
     setSaving(true);
@@ -107,9 +111,11 @@ function StatusForm({ tutor, initial, onDone }: { tutor: DialogTutor; initial?: 
       {recordKind ? (
         <div className="mt-4 border-t border-border pt-4">
           <p className="mb-3 rounded-lg bg-primary-soft px-3 py-2 text-[13px] text-primary">
-            {recordKind === "hire"
-              ? "Enter the teacher's salary and our commission. They are added to Revenue."
-              : "Enter the demo class and the tutor's deposit. It is added to Revenue until refunded."}
+            {another
+              ? `${tutor.fullName} is already ${status}. This adds another ${recordKind === "hire" ? "hire" : "demo class"} for a different student; its ${recordKind === "hire" ? "commission" : "deposit"} is counted separately in Revenue.`
+              : recordKind === "hire"
+                ? "Enter the teacher's salary and our commission. They are added to Revenue."
+                : "Enter the demo class and the tutor's deposit. It is added to Revenue until refunded."}
           </p>
           {/* key: a fresh form when switching between Demo and Hired */}
           <RecordForm
@@ -143,7 +149,13 @@ function StatusForm({ tutor, initial, onDone }: { tutor: DialogTutor; initial?: 
         </Button>
         {recordKind ? (
           <Button type="submit" form="status-record" loading={saving}>
-            {recordKind === "hire" ? "Save hire & mark Hired" : "Save demo & mark Demo"}
+            {another
+              ? recordKind === "hire"
+                ? "Add another hire"
+                : "Add another demo"
+              : recordKind === "hire"
+                ? "Save hire & mark Hired"
+                : "Save demo & mark Demo"}
           </Button>
         ) : (
           <Button onClick={save} loading={saving} disabled={status === tutor.status}>

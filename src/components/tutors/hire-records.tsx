@@ -23,8 +23,6 @@ export function HireRecords({ tutorId, tutorName, hires }: { tutorId: string; tu
   const [adding, setAdding] = useState<RecordKind | null>(null);
   const [removing, setRemoving] = useState<HireRow | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
-
   async function toggleRefund(h: HireRow) {
     setBusyId(h.id);
     try {
@@ -44,14 +42,30 @@ export function HireRecords({ tutorId, tutorName, hires }: { tutorId: string; tu
     }
   }
 
+  const hireCount = hires.filter((h) => h.kind !== "demo").length;
+  const demoCount = hires.length - hireCount;
+  const collected = hires.reduce((sum, h) => sum + (h.kind === "demo" ? (h.refunded ? 0 : h.commission) : h.commission), 0);
+
   return (
     <>
       <div className="space-y-3">
+        {hires.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface-muted px-3 py-2.5 text-sm">
+            <span>
+              <strong className="font-semibold">{hireCount}</strong> hire{hireCount === 1 ? "" : "s"}
+              {" · "}
+              <strong className="font-semibold">{demoCount}</strong> demo class{demoCount === 1 ? "" : "es"}
+            </span>
+            <span className="text-muted-foreground">
+              Collected from this tutor: <strong className="font-semibold tabular text-emerald-700">{formatNpr(collected)}</strong>
+            </span>
+          </div>
+        )}
         {hires.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border-strong px-4 py-6 text-center">
             <p className="text-sm font-medium">No hires or demo classes yet</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Changing the status to Demo or Hired asks for the deposit or commission and records it here.
+              Add a hire for every student this teacher is placed with. Each one is counted separately in Revenue.
             </p>
           </div>
         ) : (
@@ -138,50 +152,84 @@ export function HireRecords({ tutorId, tutorName, hires }: { tutorId: string; tu
         )}
         <div className="grid grid-cols-2 gap-2">
           <Button variant="secondary" onClick={() => setAdding("demo")}>
-            <Plus aria-hidden /> Add demo class
+            <Plus aria-hidden /> {demoCount ? "Add another demo" : "Add demo class"}
           </Button>
           <Button variant="secondary" onClick={() => setAdding("hire")}>
-            <Plus aria-hidden /> Add hire
+            <Plus aria-hidden /> {hireCount ? "Add another hire" : "Add hire"}
           </Button>
         </div>
       </div>
 
-      <Dialog open={!!adding} onOpenChange={(o) => !o && setAdding(null)}>
-        <DialogContent>
-          {adding && (
-            <>
-              <DialogHeader>
-                <DialogTitle>{adding === "demo" ? "Add demo class" : "Add hire record"}</DialogTitle>
-                <DialogDescription>
-                  {adding === "demo" ? "Record the demo class and deposit" : "Record the vacancy"} for{" "}
-                  <span className="font-medium text-foreground">{tutorName}</span>. The amounts count towards Revenue.
-                </DialogDescription>
-              </DialogHeader>
-              <RecordForm
-                formId="add-record"
-                tutorId={tutorId}
-                tutorName={tutorName}
-                kind={adding}
-                onSaved={() => setAdding(null)}
-                onBusy={setSaving}
-              />
-              <DialogFooter>
-                <Button variant="secondary" onClick={() => setAdding(null)}>
-                  Cancel
-                </Button>
-                <Button type="submit" form="add-record" loading={saving}>
-                  {adding === "demo" ? "Save demo" : "Save hire"}
-                </Button>
-              </DialogFooter>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+      <AddRecordDialog
+        tutorId={tutorId}
+        tutorName={tutorName}
+        kind={adding}
+        existing={{ hires: hireCount, demos: demoCount }}
+        onClose={() => setAdding(null)}
+      />
 
       <Dialog open={!!removing} onOpenChange={(o) => !o && setRemoving(null)}>
         <DialogContent>{removing && <RemoveHire hire={removing} onDone={() => setRemoving(null)} />}</DialogContent>
       </Dialog>
     </>
+  );
+}
+
+// ---- Add dialog: used on the profile and in the tutor list's row menu -------
+
+/**
+ * Records one more hire or demo class for a tutor. A tutor can be placed with
+ * several students; every record is its own entry and is counted in Revenue.
+ */
+export function AddRecordDialog({
+  tutorId,
+  tutorName,
+  kind,
+  existing,
+  onClose,
+}: {
+  tutorId: string;
+  tutorName: string;
+  kind: RecordKind | null;
+  existing?: { hires: number; demos: number };
+  onClose: () => void;
+}) {
+  const [saving, setSaving] = useState(false);
+  const already = kind === "demo" ? existing?.demos ?? 0 : existing?.hires ?? 0;
+  return (
+    <Dialog open={!!kind} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent>
+        {kind && (
+          <>
+            <DialogHeader>
+              <DialogTitle>
+                {kind === "demo" ? (already ? "Add another demo class" : "Add demo class") : already ? "Add another hire" : "Add hire record"}
+              </DialogTitle>
+              <DialogDescription>
+                {kind === "demo" ? "Record the demo class and deposit" : "Record the vacancy"} for{" "}
+                <span className="font-medium text-foreground">{tutorName}</span>. The amounts count towards Revenue.
+              </DialogDescription>
+            </DialogHeader>
+            {already > 0 && (
+              <p className="rounded-lg bg-primary-soft px-3 py-2 text-[13px] text-primary">
+                {tutorName} already has {already} {kind === "demo" ? "demo class" : "hire"}
+                {already === 1 ? "" : kind === "demo" ? "es" : "s"}. This adds a new one for another student; its{" "}
+                {kind === "demo" ? "deposit" : "commission"} is counted separately in Revenue.
+              </p>
+            )}
+            <RecordForm formId="add-record" tutorId={tutorId} tutorName={tutorName} kind={kind} onSaved={onClose} onBusy={setSaving} />
+            <DialogFooter>
+              <Button variant="secondary" onClick={onClose}>
+                Cancel
+              </Button>
+              <Button type="submit" form="add-record" loading={saving}>
+                {kind === "demo" ? "Save demo" : "Save hire"}
+              </Button>
+            </DialogFooter>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }
 

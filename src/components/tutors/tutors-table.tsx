@@ -22,6 +22,17 @@ function AgreedMark({ at }: { at: string | null }) {
   );
 }
 
+/** "2 hires · 1 demo" under the status, so repeat placements are visible. */
+function RecordCounts({ hires = 0, demos = 0 }: { hires?: number; demos?: number }) {
+  if (!hires && !demos) return null;
+  const parts = [hires ? `${hires} hire${hires === 1 ? "" : "s"}` : "", demos ? `${demos} demo${demos === 1 ? "" : "s"}` : ""].filter(Boolean);
+  return (
+    <span className="mt-1 block whitespace-nowrap text-[11.5px] font-medium text-muted-foreground" title="Hires and demo classes recorded for this tutor">
+      {parts.join(" · ")}
+    </span>
+  );
+}
+
 export function SubjectTags({ subjects, max = 2 }: { subjects: string[]; max?: number }) {
   if (!subjects.length) return <span className="text-subtle-foreground">—</span>;
   const shown = subjects.slice(0, max);
@@ -148,7 +159,10 @@ export function TutorsTable({
                 <td className="max-w-56 px-4 py-3"><SubjectTags subjects={t.subjects} /></td>
                 <td className="px-4 py-2"><CvLink t={t} /></td>
                 <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">{formatDate(t.createdAt)}</td>
-                <td className="px-4 py-3"><StatusBadge status={t.status} /></td>
+                <td className="px-4 py-3">
+                  <StatusBadge status={t.status} />
+                  <RecordCounts hires={t.hireCount} demos={t.demoCount} />
+                </td>
                 <td className="px-3 py-2 text-right"><RowActions tutor={t} /></td>
               </tr>
             ))}
@@ -168,6 +182,7 @@ export function TutorsTable({
                 <StatusBadge status={t.status} />
                 <AgreedMark at={t.agreementAcceptedAt} />
               </div>
+              <RecordCounts hires={t.hireCount} demos={t.demoCount} />
               <p className="mt-0.5 text-[13px] text-muted-foreground">
                 {formatMobile(t.normalizedMobileNumber)} · {t.location}
                 {t.expectedSalary ? <> · {formatNpr(t.expectedSalary)}/mo</> : null}
