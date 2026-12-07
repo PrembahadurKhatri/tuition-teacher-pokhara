@@ -71,53 +71,6 @@ Only `NEXT_PUBLIC_APP_URL` is exposed to the browser. Never commit `.env*` files
    (or put those values in `.env.local` temporarily).
 5. Visit `/admin/login`, sign in, change the password, and set the agency details in **Settings**.
 
-## Deploying to cPanel (subdomain, e.g. `tuition.asva.com.np`)
-
-Requires cPanel with **Setup Node.js App** (Phusion Passenger / CloudLinux) and Node 20.9+.
-Without it the app cannot run — it needs a live Node process for MongoDB, API routes and sessions.
-
-1. **Create the subdomain.** cPanel → *Domains* → *Create A Domain* (or *Subdomains*):
-   subdomain `tuition`, domain `asva.com.np`. Note the document root it proposes,
-   e.g. `/home/<user>/tuition.asva.com.np`. Leave it empty for now.
-2. **Get the code on the server.** Either cPanel → *Git Version Control* → *Clone* that
-   repository into the document root, or upload a zip of the project (without `node_modules`
-   and `.next`) via *File Manager* and extract it there.
-3. **Create the Node app.** cPanel → *Setup Node.js App* → *Create Application*:
-   - Node version: 20.x or newer
-   - Application mode: **Production**
-   - Application root: `tuition.asva.com.np` (the folder from step 1)
-   - Application URL: `tuition.asva.com.np`
-   - Application startup file: `server.js`
-   Save. cPanel replaces `node_modules` with a symlink into its `nodevenv` directory —
-   `next.config.ts` already registers that real path so Turbopack can resolve across it.
-4. **Environment variables.** In the same screen, add every variable from `.env.example`
-   (`MONGODB_URI`, the three `CLOUDINARY_*`, `AUTH_SECRET`, `NEXT_PUBLIC_APP_URL`).
-   Set `NEXT_PUBLIC_APP_URL=https://tuition.asva.com.np` and generate a fresh `AUTH_SECRET`
-   (`node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`).
-   `NEXT_PUBLIC_APP_URL` is baked in at build time, so set it *before* building.
-   Do not upload `.env.local` — cPanel's variables are enough, and `PORT` is supplied by Passenger.
-5. **MongoDB Atlas:** under *Network Access*, allow the server's shared-hosting IP
-   (cPanel → top-right *Shared IP Address*), or `0.0.0.0/0` if the IP is not stable.
-6. **Install and build.** Click *Run NPM Install*, then open the app's terminal
-   (the `source .../activate` command shown at the top of the Node app screen, via
-   cPanel → *Terminal* or SSH) and run:
-   ```
-   cd ~/tuition.asva.com.np && npm ci --include=dev && npm run build
-   ```
-   If the build is killed for memory on shared hosting, run `npm run build` locally and upload
-   the resulting `.next` folder into the document root instead (it is gitignored, so Git won't
-   carry it).
-7. **Restart** the app from *Setup Node.js App*, then open `https://tuition.asva.com.np`.
-8. **SSL:** cPanel → *SSL/TLS Status* → run *AutoSSL* for the subdomain so the session cookie's
-   `Secure` flag works and login is possible.
-9. **Seed the admin** once against the production database, from the server terminal
-   (`npm run seed:admin`, with `ADMIN_EMAIL` / `ADMIN_INITIAL_PASSWORD` set) or from your machine
-   with the production `MONGODB_URI`. Then sign in at `/admin/login`, change the password and
-   fill in **Settings**.
-
-Re-deploying later: pull the new code (*Git Version Control* → *Pull*, or re-upload), then
-`npm ci && npm run build` in the app terminal and *Restart* the application.
-
 ## Security notes
 
 - Passwords hashed with bcrypt (cost 12). Sessions are HS256-signed JWTs in an `HttpOnly`,

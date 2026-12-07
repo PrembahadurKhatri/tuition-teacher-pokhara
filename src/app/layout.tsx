@@ -1,18 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Geist } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-// One typeface across the whole product: Geist. Self-hosted rather than fetched
-// through next/font/google, which downloads from Google at build time: that
-// step failed on the cPanel host, and a build should not depend on outbound
-// network access anyway. The file is the latin variable subset (100-900).
-const geist = localFont({
-  src: "./fonts/Geist-Variable.woff2",
-  variable: "--font-geist",
-  weight: "100 900",
-  display: "swap",
-});
+// One typeface across the whole product: Geist.
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Tuition Teacher Pokhara", template: "%s · Tuition Teacher Pokhara" },
