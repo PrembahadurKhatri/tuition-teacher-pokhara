@@ -11,7 +11,7 @@ import type { Lang } from "@/lib/lang";
 import "./public-studio.css";
 import "./public-hills.css";
 
-const LOGO = { src: "/tuition-logo.webp", width: 480, height: 320 };
+const LOGO = { src: "/logo.png", width: 900, height: 622 };
 const DESIGNER_URL = "https://prem-khatri.com.np/";
 // Header contact numbers: calls go to one line, WhatsApp to the other.
 const HEADER_CALL = { display: "9856054453", tel: "+9779856054453" };
