@@ -7,6 +7,7 @@ import { FacebookIcon, TikTokIcon } from "@/components/layout/social";
 import { MessageComposer } from "@/components/home/message-composer";
 import { WhatsAppIcon } from "@/components/home/whatsapp-icon";
 import { Ridge } from "@/components/layout/ridge";
+import { PokharaMap } from "@/components/home/pokhara-map";
 import { DEMO_FREE_DAYS, FACEBOOK_URL, TIKTOK_URL } from "@/lib/constants";
 import { contactFrom, whatsappLink } from "@/lib/contact";
 import { getLang } from "@/lib/i18n";
@@ -15,21 +16,16 @@ import { toNepaliDigits } from "@/lib/lang";
 
 export const dynamic = "force-dynamic";
 
-const AREAS = [
-  { name: "Lakeside", x: 92, y: 250 },
-  { name: "Chipledhunga", x: 238, y: 150 },
-  { name: "Bagar", x: 262, y: 48 },
-  { name: "Prithvi Chowk", x: 196, y: 212 },
-  { name: "Lamachaur", x: 170, y: 40 },
-];
-
 const GALLERY = [
-  { src: "/photos/students-talking.webp", alt: "Two schoolgirls in uniform talking in class" },
+  { src: "/photos/students-talking.webp", credit: undefined as string | undefined, alt: "Two schoolgirls in uniform talking in class" },
   { src: "/photos/students-smiling.webp", alt: "Two smiling schoolgirls making peace signs" },
   { src: "/photos/students-classroom.webp", alt: "Children in blue school uniforms in a classroom" },
-  { src: "/photos/home-tuition.webp", alt: "A tutor reading with a student at home" },
-  { src: "/photos/pokhara-village.webp", alt: "Village near Pokhara with Machhapuchhre behind" },
-  { src: "/photos/phewa-boats.webp", alt: "Colourful boats on Phewa Lake" },
+  { src: "/photos/phewa-paragliding.webp", alt: "Paragliders over Phewa Lake" },
+  {
+    src: "/photos/kaski-valley.webp",
+    alt: "Pokhara valley and the Annapurna range with Machhapuchhre, seen from Sarangkot",
+    credit: "Photo: Dhilung Kirat, CC BY 2.0",
+  },
 ];
 
 /** Hero photo: a wide crop for desktop, a tall portrait crop for phones. */
@@ -100,29 +96,18 @@ export default async function HomePage() {
           <div className="hl-duo">
             <figure className="hl-photo">
               <Image
-                src="/photos/home-tuition.webp"
-                alt="A tutor reading with a student at home"
+                src="/photos/tutor-at-home.webp"
+                alt="A tutor helping a student with her notebook at home"
+                className="hl-photo__tutor"
                 fill
                 sizes="(max-width: 900px) 100vw, 40vw"
               />
               <figcaption>{t.parents.caption}</figcaption>
             </figure>
             <div className="hl-infocard">
-              <svg className="hl-infocard__map" viewBox="0 0 320 300" role="img" aria-label={t.parents.mapLabel}>
-                <path d="M0 210 C60 190 90 260 150 240 S260 170 320 190" />
-                <path d="M40 0 C70 80 120 120 150 180 S170 260 190 300" />
-                <path d="M210 0 C220 70 250 110 240 160 S200 230 230 300" />
-                <path d="M0 110 C80 120 140 90 200 120 S290 90 320 70" />
-                <path className="hl-lake" d="M20 250 C40 222 96 226 110 250 S84 296 48 290 S4 272 20 250Z" />
-                {AREAS.map((a) => (
-                  <g key={a.name} transform={`translate(${a.x} ${a.y})`}>
-                    <circle r="6" />
-                    <text x="10" y="4">
-                      {a.name}
-                    </text>
-                  </g>
-                ))}
-              </svg>
+              <div className="hl-infocard__map">
+                <PokharaMap lang={lang} label={t.parents.mapLabel} />
+              </div>
               <div className="hl-infocard__list">
                 <h3>{t.parents.cardTitle}</h3>
                 <ul>
@@ -227,9 +212,12 @@ export default async function HomePage() {
                   src={g.src}
                   alt={g.alt}
                   fill
-                  sizes={i === 0 ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 900px) 50vw, 25vw"}
+                  sizes={i === 0 || i >= 3 ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 900px) 50vw, 25vw"}
                 />
-                <figcaption>{t.gallery.captions[i]}</figcaption>
+                <figcaption>
+                  {t.gallery.captions[i]}
+                  {g.credit && <small className="hl-photo__credit">{g.credit}</small>}
+                </figcaption>
               </figure>
             ))}
           </div>
