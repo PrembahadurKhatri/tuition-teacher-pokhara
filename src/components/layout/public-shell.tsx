@@ -13,9 +13,6 @@ import "./public-hills.css";
 
 const LOGO = { src: "/logo.png", width: 900, height: 622 };
 const DESIGNER_URL = "https://prem-khatri.com.np/";
-// Calls go to one line (header), WhatsApp to the other (floating button).
-const HEADER_CALL = { display: "9856054453", tel: "+9779856054453" };
-const WHATSAPP = { display: "9827169125", wa: "9779827169125" };
 
 /**
  * Shared chrome for the public pages. `overlay` floats the header over a
@@ -53,12 +50,12 @@ export function PublicShell({
             <LangToggle lang={lang} />
             <a
               className="hl-btn hl-btn--ghost hl-btn--sm"
-              href={`tel:${HEADER_CALL.tel}`}
-              aria-label={`${t.call} ${HEADER_CALL.display}`}
+              href={`tel:${contact.tel}`}
+              aria-label={`${t.call} ${contact.phone}`}
             >
               <Phone aria-hidden />
               <span className="hl-hide-sm">
-                {t.call} {HEADER_CALL.display}
+                {t.call} {contact.phone}
               </span>
             </a>
           </div>
@@ -69,11 +66,11 @@ export function PublicShell({
 
       <a
         className="hl-wa-float"
-        href={`https://wa.me/${WHATSAPP.wa}`}
+        href={`https://wa.me/${contact.whatsapp}`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`WhatsApp ${WHATSAPP.display}`}
-        title={`WhatsApp ${WHATSAPP.display}`}
+        aria-label={`WhatsApp ${contact.whatsappDisplay}`}
+        title={`WhatsApp ${contact.whatsappDisplay}`}
       >
         <span className="hl-wa-float__ring" aria-hidden />
         <span className="hl-wa-float__ring hl-wa-float__ring--2" aria-hidden />
@@ -112,12 +109,14 @@ export function PublicShell({
               <MapPin aria-hidden />
               {contact.address}
             </li>
-            <li>
-              <Phone aria-hidden />
-              <a href={`tel:${contact.tel}`} className="hl-footer__phone">
-                {contact.phone}
-              </a>
-            </li>
+            {contact.phones.map((p) => (
+              <li key={p.tel}>
+                <Phone aria-hidden />
+                <a href={`tel:${p.tel}`} className="hl-footer__phone">
+                  {p.display}
+                </a>
+              </li>
+            ))}
             <li>
               <Mail aria-hidden />
               <a href={`mailto:${contact.email}`}>{contact.email}</a>

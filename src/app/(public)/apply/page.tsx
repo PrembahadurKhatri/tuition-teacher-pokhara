@@ -86,10 +86,12 @@ export default async function ApplyPage() {
           <div className="hl-aside__call">
             <h2>{t.askTitle}</h2>
             <p>{t.askText}</p>
-            <a className="hl-btn hl-btn--sun" href={`tel:${contact.tel}`}>
-              <Phone aria-hidden />
-              {t.call} {contact.phone}
-            </a>
+            {contact.phones.map((p, i) => (
+              <a key={p.tel} className={`hl-btn ${i === 0 ? "hl-btn--sun" : "hl-btn--ghost"}`} href={`tel:${p.tel}`}>
+                <Phone aria-hidden />
+                {t.call} {p.display}
+              </a>
+            ))}
           </div>
           <SocialFollow lang={lang} />
         </aside>
