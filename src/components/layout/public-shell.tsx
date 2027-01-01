@@ -13,9 +13,9 @@ import "./public-hills.css";
 
 const LOGO = { src: "/logo.png", width: 900, height: 622 };
 const DESIGNER_URL = "https://prem-khatri.com.np/";
-// Header contact numbers: calls go to one line, WhatsApp to the other.
+// Calls go to one line (header), WhatsApp to the other (floating button).
 const HEADER_CALL = { display: "9856054453", tel: "+9779856054453" };
-const HEADER_WHATSAPP = { display: "9827169125", wa: "9779827169125" };
+const WHATSAPP = { display: "9827169125", wa: "9779827169125" };
 
 /**
  * Shared chrome for the public pages. `overlay` floats the header over a
@@ -61,21 +61,27 @@ export function PublicShell({
                 {t.call} {HEADER_CALL.display}
               </span>
             </a>
-            <a
-              className="hl-btn hl-btn--wa hl-btn--sm"
-              href={`https://wa.me/${HEADER_WHATSAPP.wa}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`WhatsApp ${HEADER_WHATSAPP.display}`}
-            >
-              <WhatsAppIcon />
-              <span className="hl-hide-sm">WhatsApp {HEADER_WHATSAPP.display}</span>
-            </a>
           </div>
         </div>
       </header>
 
       <main className="flex-1">{children}</main>
+
+      <a
+        className="hl-wa-float"
+        href={`https://wa.me/${WHATSAPP.wa}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`WhatsApp ${WHATSAPP.display}`}
+        title={`WhatsApp ${WHATSAPP.display}`}
+      >
+        <span className="hl-wa-float__ring" aria-hidden />
+        <span className="hl-wa-float__ring hl-wa-float__ring--2" aria-hidden />
+        <span className="hl-wa-float__spark hl-wa-float__spark--1" aria-hidden />
+        <span className="hl-wa-float__spark hl-wa-float__spark--2" aria-hidden />
+        <span className="hl-wa-float__spark hl-wa-float__spark--3" aria-hidden />
+        <WhatsAppIcon />
+      </a>
 
       <footer className="hl-footer">
         <div className="hl-dhaka" aria-hidden />
