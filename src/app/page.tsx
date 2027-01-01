@@ -1,6 +1,21 @@
 import Link from "next/link";
 import Image, { getImageProps } from "next/image";
-import { ArrowRight, Check, Mail, MapPin, Phone, Plus } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  ClipboardList,
+  Gift,
+  GraduationCap,
+  Home,
+  Laptop,
+  Mail,
+  MapPin,
+  Phone,
+  Plus,
+  RefreshCw,
+  Target,
+  UserCheck,
+} from "lucide-react";
 import { getSettings } from "@/lib/data/settings";
 import { PublicShell } from "@/components/layout/public-shell";
 import { FacebookIcon, TikTokIcon } from "@/components/layout/social";
@@ -15,6 +30,9 @@ import { homeCopy } from "@/lib/copy";
 import { toNepaliDigits } from "@/lib/lang";
 
 export const dynamic = "force-dynamic";
+
+/** Icons for the "why choose us" cards, in the same order as the copy. */
+const WHY_ICONS = [GraduationCap, UserCheck, Home, Gift, Target, ClipboardList, RefreshCw, Laptop];
 
 const GALLERY = [
   { src: "/photos/students-talking.webp", alt: "Two schoolgirls in uniform talking in class" },
@@ -76,6 +94,47 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* ── why choose us ────────────────────── */}
+      <section id="why" className="hl-section hl-why" aria-labelledby="why-title">
+        <div className="hl-wrap">
+          <div className="hl-split-head">
+            <div>
+              <p className="hl-kicker">{t.why.kicker}</p>
+              <h2 id="why-title" className="hl-display">
+                {t.why.title}
+              </h2>
+            </div>
+            <p>{t.why.lead}</p>
+          </div>
+          <ul className="hl-why__grid">
+            {t.why.items.map((item, i) => {
+              const Icon = WHY_ICONS[i];
+              return (
+                <li key={item.title} className="hl-why__card">
+                  <span className="hl-why__icon">
+                    <Icon aria-hidden />
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="hl-why__cta">
+            <a className="hl-btn hl-btn--blue" href={waParent} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon aria-hidden />
+              {t.why.cta}
+            </a>
+            {contact.phones.map((p) => (
+              <a key={p.tel} className="hl-btn hl-btn--line" href={`tel:${p.tel}`}>
+                <Phone aria-hidden />
+                {t.stat.call} {lang === "ne" ? toNepaliDigits(p.display) : p.display}
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 

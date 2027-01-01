@@ -99,6 +99,19 @@
 
 /* ── generic sections ─────────────────────── */
 .hl-section { padding-block: clamp(64px, 9vw, 120px); }
+.hl-kicker { margin: 0 0 12px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hl-blue); }
+.hl-why { background: #f3f6fd; }
+.hl-why__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 44px 0 0; padding: 0; list-style: none; }
+.hl-why__card { padding: 24px 22px; border-radius: var(--hl-radius); background: #fff; box-shadow: 0 0 0 1px var(--hl-line), 0 14px 30px -24px rgb(15 23 127 / 0.5); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.hl-why__card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--hl-blue), 0 18px 34px -22px rgb(15 23 127 / 0.55); }
+.hl-why__icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px; border-radius: 12px; background: var(--hl-blue); color: #fff; }
+.hl-why__card:nth-child(4) .hl-why__icon { background: var(--hl-sun); color: var(--hl-ink); }
+.hl-why__icon svg { width: 24px; height: 24px; }
+.hills .hl-why__card h3 { font-size: 1.06rem; font-weight: 800; line-height: 1.3; color: var(--hl-ink); }
+.hl-why__card p { margin-top: 8px; font-size: 0.93rem; line-height: 1.6; color: var(--hl-body); }
+.hl-why__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+@media (max-width: 1040px) { .hl-why__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .hl-why__grid { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; } .hl-why__card { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding: 16px; } .hl-why__icon { grid-row: span 2; width: 40px; height: 40px; margin: 0; border-radius: 10px; } .hl-why__icon svg { width: 20px; height: 20px; } .hl-why__card p { margin-top: 4px; font-size: 0.9rem; } .hl-why__cta .hl-btn { width: 100%; justify-content: center; } }
 .hills .hl-section h2 { font-size: clamp(1.9rem, 3.6vw, 3.1rem); max-width: 16ch; }
 .hl-section__lead { max-width: 36rem; margin-top: 18px; font-size: 1.05rem; line-height: 1.6; color: var(--hl-body); }
 .hl-split-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: start; margin-bottom: 44px; }
