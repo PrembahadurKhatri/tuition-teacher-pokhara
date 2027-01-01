@@ -184,7 +184,7 @@ export default async function HomePage() {
             <p>कुन कक्षा, कुन विषय, कुन समय, जे सोध्नु छ सिधै फोन गरेर सोध्नुहोस्।</p>
             <div className="hl-nepali__calls">
               {contact.phones.map((p, i) => (
-                <a key={p.tel} className={`hl-btn ${i === 0 ? "hl-btn--sun" : "hl-btn--ghost"}`} href={`tel:${p.tel}`}>
+                <a key={p.tel} className={`hl-btn ${i === 0 ? "hl-btn--blue" : "hl-btn--line"}`} href={`tel:${p.tel}`}>
                   <Phone aria-hidden />
                   फोन गर्नुहोस् {toNepaliDigits(p.display)}
                 </a>
