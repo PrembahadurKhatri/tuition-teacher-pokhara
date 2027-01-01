@@ -162,12 +162,8 @@ export default async function HomePage() {
           <ul className="hl-why__grid">
             {t.why.items.map((item, i) => {
               const Icon = WHY_ICONS[i];
-              const num = String(i + 1).padStart(2, "0");
               return (
                 <li key={item.title} className={`hl-why__card hl-why__card--${i + 1}`}>
-                  <span className="hl-why__num" aria-hidden>
-                    {lang === "ne" ? toNepaliDigits(num) : num}
-                  </span>
                   {i === 3 && (
                     <span className="hl-why__big" aria-hidden>
                       {lang === "ne" ? toNepaliDigits(String(DEMO_FREE_DAYS)) : DEMO_FREE_DAYS}
