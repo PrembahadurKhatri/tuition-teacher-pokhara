@@ -6,6 +6,7 @@ import { PublicShell } from "@/components/layout/public-shell";
 import { FacebookIcon, TikTokIcon } from "@/components/layout/social";
 import { MessageComposer } from "@/components/home/message-composer";
 import { WhatsAppIcon } from "@/components/home/whatsapp-icon";
+import { Ridge } from "@/components/layout/ridge";
 import { DEMO_FREE_DAYS, FACEBOOK_URL, TIKTOK_URL } from "@/lib/constants";
 import { contactFrom, whatsappLink } from "@/lib/contact";
 import { getLang } from "@/lib/i18n";
@@ -168,7 +169,7 @@ export default async function HomePage() {
 
       {/* ── Nepali letter to parents (always in Nepali, English on request) ── */}
       <section className="hl-nepali" lang="ne" aria-labelledby="ne-title">
-        <div className="hl-dhaka" aria-hidden />
+        <Ridge />
         <div className="hl-wrap hl-nepali__grid">
           <div>
             <h2 id="ne-title">आदरणीय अभिभावकज्यू,</h2>
