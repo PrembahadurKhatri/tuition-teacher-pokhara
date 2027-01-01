@@ -54,8 +54,8 @@
 .hl-header { position: sticky; top: 0; z-index: 50; background: var(--hl-blue-deep); color: #fff; }
 .hl-header--overlay { position: absolute; left: 0; right: 0; background: linear-gradient(180deg, rgb(10 16 90 / 0.55), transparent); }
 .hl-header__row { display: flex; align-items: center; gap: 24px; min-height: 84px; }
-.hl-logo { display: block; flex-shrink: 0; overflow: hidden; border-radius: 10px; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18), 0 8px 22px -8px rgb(0 0 0 / 0.55); }
-.hl-logo img { display: block; height: 60px; width: auto; }
+.hl-logo { display: block; flex-shrink: 0; padding: 5px 10px; border-radius: 10px; background: #fff; box-shadow: 0 6px 20px -8px rgb(0 0 0 / 0.4); }
+.hl-logo img { display: block; height: 52px; width: auto; }
 .hl-nav { display: flex; gap: 26px; margin-left: auto; }
 .hl-nav a { color: #fff; font-weight: 700; font-size: 0.92rem; text-decoration: none; padding-block: 6px; border-bottom: 2px solid transparent; }
 .hl-nav a:hover { border-bottom-color: var(--hl-sun); }
@@ -202,8 +202,8 @@
 /* ── footer ───────────────────────────────── */
 .hl-footer { margin-top: auto; background: var(--hl-maroon); color: rgb(255 255 255 / 0.85); }
 .hl-footer__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; padding-block: 56px 40px; }
-.hl-footer__logo { display: inline-block; overflow: hidden; border-radius: 12px; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15); }
-.hl-footer__logo img { display: block; height: 96px; width: auto; }
+.hl-footer__logo { display: inline-block; padding: 6px 12px; border-radius: 10px; background: #fff; }
+.hl-footer__logo img { display: block; height: 64px; width: auto; }
 .hl-footer__brand p { max-width: 22rem; margin-top: 16px; line-height: 1.55; }
 .hl-footer__social { display: flex; gap: 10px; margin-top: 18px; }
 .hl-footer__social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: rgb(255 255 255 / 0.12); color: #fff; transition: background 0.15s; }
@@ -310,7 +310,7 @@
 }
 @media (max-width: 640px) {
   .hl-header__row { min-height: 70px; gap: 12px; }
-  .hl-logo img { height: 46px; }
+  .hl-logo img { height: 40px; }
   .hl-header__actions { gap: 8px; }
   .hl-header .hl-btn--sm { width: 42px; padding: 0; }
   .hl-hide-sm { display: none; }

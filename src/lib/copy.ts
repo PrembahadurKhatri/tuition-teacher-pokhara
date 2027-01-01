@@ -12,8 +12,6 @@ export function shellCopy(lang: Lang) {
         nav: [
           { href: "/#tutors", label: "शिक्षकका लागि" },
           { href: "/#steps", label: "प्रक्रिया" },
-          { href: "/#faq", label: "प्रश्नहरू" },
-          { href: "/#contact", label: "सम्पर्क" },
         ],
         call: "फोन",
         tagline: "पोखराभरि नर्सरीदेखि स्नातकसम्म, घरमै वा अनलाइन भरपर्दो ट्युसन शिक्षक।",
@@ -33,8 +31,6 @@ export function shellCopy(lang: Lang) {
         nav: [
           { href: "/#tutors", label: "For tutors" },
           { href: "/#steps", label: "How it works" },
-          { href: "/#faq", label: "FAQ" },
-          { href: "/#contact", label: "Contact" },
         ],
         call: "Call",
         tagline: "Trusted tutors across Pokhara, from Nursery to Bachelor, at home or online.",
