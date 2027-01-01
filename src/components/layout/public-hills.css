@@ -144,7 +144,8 @@
 .hl-nepali__grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(56px, 8vw, 100px); }
 .hills .hl-nepali h2 { color: #fff; font-family: var(--hl-nepali); font-weight: 800; font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.25; letter-spacing: 0; }
 .hl-nepali p { margin-top: 18px; font-family: var(--hl-nepali); font-size: clamp(1.12rem, 0.6vw + 1rem, 1.35rem); line-height: 1.7; color: rgb(255 255 255 / 0.94); }
-.hl-nepali .hl-btn { margin-top: 28px; font-family: var(--hl-nepali); font-size: 1.05rem; }
+.hl-nepali__calls { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hl-nepali .hl-btn { font-family: var(--hl-nepali); font-size: 1.05rem; }
 .hl-nepali__en { margin-top: 26px; }
 .hl-nepali__en summary { width: fit-content; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .hl-nepali__en p { font-family: var(--font-geist), sans-serif; font-size: 1rem; }

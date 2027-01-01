@@ -182,10 +182,14 @@ export default async function HomePage() {
               अगाडि बढ्नुहोस्।
             </p>
             <p>कुन कक्षा, कुन विषय, कुन समय, जे सोध्नु छ सिधै फोन गरेर सोध्नुहोस्।</p>
-            <a className="hl-btn hl-btn--sun" href={`tel:${contact.tel}`}>
-              <Phone aria-hidden />
-              फोन गर्नुहोस् {toNepaliDigits(contact.phone)}
-            </a>
+            <div className="hl-nepali__calls">
+              {contact.phones.map((p, i) => (
+                <a key={p.tel} className={`hl-btn ${i === 0 ? "hl-btn--sun" : "hl-btn--ghost"}`} href={`tel:${p.tel}`}>
+                  <Phone aria-hidden />
+                  फोन गर्नुहोस् {toNepaliDigits(p.display)}
+                </a>
+              ))}
+            </div>
             <details className="hl-nepali__en" lang="en">
               <summary>{t.letterSummary}</summary>
               <p>
@@ -241,10 +245,12 @@ export default async function HomePage() {
             <a className="hl-btn hl-btn--sun" href={waParent} target="_blank" rel="noopener noreferrer">
               {t.stat.book}
             </a>
-            <a className="hl-btn hl-btn--ghost" href={`tel:${contact.tel}`}>
-              <Phone aria-hidden />
-              {t.stat.call} {contact.phone}
-            </a>
+            {contact.phones.map((p) => (
+              <a key={p.tel} className="hl-btn hl-btn--ghost" href={`tel:${p.tel}`}>
+                <Phone aria-hidden />
+                {t.stat.call} {p.display}
+              </a>
+            ))}
           </div>
         </div>
       </section>
@@ -305,10 +311,12 @@ export default async function HomePage() {
             <span>{t.find.alt}</span>
           </p>
           <ul>
-            <li>
-              <Phone aria-hidden />
-              <a href={`tel:${contact.tel}`}>{contact.phone}</a>
-            </li>
+            {contact.phones.map((p) => (
+              <li key={p.tel}>
+                <Phone aria-hidden />
+                <a href={`tel:${p.tel}`}>{p.display}</a>
+              </li>
+            ))}
             <li>
               <Mail aria-hidden />
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
