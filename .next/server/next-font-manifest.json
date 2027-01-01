@@ -1,52 +1,68 @@
 {
   "app": {
     "[project]/src/app/(auth)/admin/login/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/agreements/[id]/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/agreements/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/applications/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/dashboard/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/reports/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/revenue/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/settings/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/tutors/[id]/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/tutors/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(public)/agreement/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(public)/application-success/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/(public)/apply/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/_not-found/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ],
     "[project]/src/app/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ]
   },
   "appUsingSizeAdjust": true,

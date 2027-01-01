@@ -5,7 +5,7 @@ R.c("server/chunks/ssr/src_app_(dashboard)_admin_agreements_page_tsx_1-y0807xre_
 R.c("server/chunks/ssr/[root-of-the-server]__1lj3ividuvpx7._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_0-amwqbrge23p._.js")
 R.c("server/chunks/ssr/[root-of-the-server]__0f4w5a4t0rh83._.js")
-R.c("server/chunks/ssr/[root-of-the-server]__1--769h7ln26m._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__09m59zv3a2hld._.js")
 R.c("server/chunks/ssr/src_app_not-found_tsx_1863-sqmkh7ny._.js")
 R.c("server/chunks/ssr/node_modules_11f8_4aw8657-._.js")
 R.c("server/chunks/ssr/src_components_ui_button_tsx_00jh56-hb_4pd._.js")

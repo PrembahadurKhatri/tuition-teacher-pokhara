@@ -2,7 +2,8 @@
   "pages": {},
   "app": {
     "[project]/src/app/(public)/agreement/page": [
-      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2",
+      "static/media/Unbounded_Variable-s.p.3nntprefqhp-5.woff2"
     ]
   },
   "appUsingSizeAdjust": true,

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { CircleCheck, Clock, Lock, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { Clock, Lock, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { getSettings } from "@/lib/data/settings";
 import { PublicShell } from "@/components/layout/public-shell";
 import { ApplyForm } from "@/components/forms/apply-form";
 import { SocialFollow } from "@/components/layout/social";
+import { contactFrom } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Register as a Tutor",
@@ -14,8 +16,8 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const perks = [
-  { icon: Clock, text: "Takes about a minute on your phone" },
-  { icon: MapPin, text: "Get matched with students near you" },
+  { icon: Clock, text: "About a minute on your phone" },
+  { icon: MapPin, text: "Tuition near where you live" },
   { icon: Lock, text: "Your details and CV stay private" },
 ];
 
@@ -27,61 +29,74 @@ const steps = [
 
 export default async function ApplyPage() {
   const settings = await getSettings();
+  const contact = contactFrom(settings);
 
   return (
     <PublicShell settings={settings}>
-      <div className="ap pm-stage">
-        <div className="pm-glow" aria-hidden />
-        <div className="st-container ap__grid">
-          <section className="ap__brief" aria-labelledby="apply-title">
-            <p className="pm-eyebrow">
-              <Sparkles aria-hidden />
-              Tutor registration
-            </p>
-            <h1 id="apply-title">{settings.applicationHeading}</h1>
-            <p className="ap__lead">{settings.applicationDescription}</p>
-            <p className="ap__status">
-              <CircleCheck aria-hidden />
-              Now accepting tutors across Pokhara
-            </p>
-            <ul className="pm-perks">
-              {perks.map((p) => (
-                <li key={p.text}>
-                  <span>
-                    <p.icon aria-hidden />
-                  </span>
-                  {p.text}
-                </li>
-              ))}
-            </ul>
-            <SocialFollow />
-          </section>
-
-          <section className="ap__sheet" aria-label="Tutor registration form">
-            <header className="pm-sheet__head">
-              <div>
-                <h2>Your application</h2>
-                <p>Fields marked * are required.</p>
-              </div>
-              <span className="pm-sheet__badge">
-                <ShieldCheck aria-hidden />
-                Secure
-              </span>
-            </header>
-            <div className="pm-sheet__body">
-              <ApplyForm />
-            </div>
-          </section>
-
-          <ol className="ap__steps" aria-label="What happens next">
-            {steps.map((s) => (
-              <li key={s.title}>
-                <h2>{s.title}</h2>
-                <p>{s.text}</p>
+      <section className="hl-page-hero" aria-labelledby="apply-title">
+        <Image
+          src="/photos/pokhara-valley.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="hl-page-hero__img"
+        />
+        <div className="hl-wrap">
+          <h1 id="apply-title" className="hl-display">
+            {settings.applicationHeading}
+          </h1>
+          <p>{settings.applicationDescription}</p>
+          <ul className="hl-page-hero__perks">
+            {perks.map((p) => (
+              <li key={p.text}>
+                <p.icon aria-hidden />
+                {p.text}
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
+      </section>
+
+      <div className="hl-wrap hl-apply">
+        <section className="hl-sheet" aria-label="Tutor registration form">
+          <header className="hl-sheet__head">
+            <div>
+              <h2>Your application</h2>
+              <p>Fields marked * are required.</p>
+            </div>
+            <span className="hl-sheet__badge">
+              <ShieldCheck aria-hidden />
+              Secure
+            </span>
+          </header>
+          <div className="hl-sheet__body">
+            <ApplyForm />
+          </div>
+        </section>
+
+        <aside className="hl-aside">
+          <div className="hl-aside__card">
+            <h2>What happens next</h2>
+            <ol>
+              {steps.map((s) => (
+                <li key={s.title}>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="hl-aside__call">
+            <h2>Questions first?</h2>
+            <p>Call us before you apply. We&apos;re happy to explain how it works.</p>
+            <a className="hl-btn hl-btn--sun" href={`tel:${contact.tel}`}>
+              <Phone aria-hidden />
+              Call {contact.phone}
+            </a>
+          </div>
+          <SocialFollow />
+        </aside>
       </div>
     </PublicShell>
   );
