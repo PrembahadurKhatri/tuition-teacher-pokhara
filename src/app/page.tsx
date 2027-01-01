@@ -23,7 +23,8 @@ import { FacebookIcon, TikTokIcon } from "@/components/layout/social";
 import { MessageComposer } from "@/components/home/message-composer";
 import { WhatsAppIcon } from "@/components/home/whatsapp-icon";
 import { Ridge } from "@/components/layout/ridge";
-import { AREAS, PokharaMap } from "@/components/home/pokhara-map";
+import { PokharaMap } from "@/components/home/pokhara-map";
+import { AreaFinder } from "@/components/home/area-finder";
 import { DEMO_FREE_DAYS, FACEBOOK_URL, TIKTOK_URL } from "@/lib/constants";
 import { contactFrom, whatsappLink } from "@/lib/contact";
 import { getLang } from "@/lib/i18n";
@@ -232,28 +233,26 @@ export default async function HomePage() {
 
       {/* ── areas we cover ───────────────────── */}
       <section id="areas" className="hl-section hl-areas" aria-labelledby="areas-title">
-        <div className="hl-wrap hl-areas__grid">
-          <div className="hl-areas__text">
-            <p className="hl-kicker">{t.areas.kicker}</p>
-            <h2 id="areas-title" className="hl-display">
-              {t.areas.title}
-            </h2>
+        <div className="hl-areas__bg" aria-hidden />
+        <div className="hl-wrap">
+          <div className="hl-areas__head">
+            <div>
+              <p className="hl-kicker">{t.areas.kicker}</p>
+              <h2 id="areas-title" className="hl-display">
+                {t.areas.title}
+              </h2>
+            </div>
             <p className="hl-section__lead">{t.areas.lead}</p>
-            <ul className="hl-areas__chips">
-              {AREAS.map((a) => (
-                <li key={a.en}>{lang === "ne" ? a.ne : a.en}</li>
-              ))}
-            </ul>
-            <p className="hl-areas__note">{t.areas.note}</p>
           </div>
-          <div className="hl-areas__map">
+          <AreaFinder lang={lang} copy={t.areas.finder} whatsapp={contact.whatsapp}>
             <div className="hl-areas__scroll" data-map-scroll>
               <PokharaMap lang={lang} label={t.parents.mapLabel} />
             </div>
             <p className="hl-areas__swipe" aria-hidden>
               {t.areas.swipe}
             </p>
-          </div>
+          </AreaFinder>
+          <p className="hl-areas__note">{t.areas.note}</p>
         </div>
       </section>
 
