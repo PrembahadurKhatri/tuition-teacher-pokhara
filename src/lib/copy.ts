@@ -86,7 +86,7 @@ export function homeCopy(lang: Lang, name: string, demo: number) {
       gallery: {
         title: "पोखरा यहाँ पढ्छ",
         lead: "लेकसाइडदेखि लामाचौरसम्म, हाम्रा शिक्षक उपत्यकाभरिका घरहरूमा पढाउँछन्, र तपाईं जहाँ हुनुहुन्छ त्यहीँ अनलाइन पनि।",
-        captions: ["स्कुलपछि, ट्युसनअघि", "अभ्याससँगै बढ्छ आत्मविश्वास", "नर्सरीदेखि स्नातकसम्म", "घरमै ट्युसन", "उपत्यकाभरि", "फेवाताल, पोखरा"],
+        captions: ["स्कुलपछि, ट्युसनअघि", "अभ्याससँगै बढ्छ आत्मविश्वास", "नर्सरीदेखि स्नातकसम्म", "फेवातालमाथि प्याराग्लाइडिङ", "सराङकोटबाट कास्की र पोखरा उपत्यका"],
       },
       stat: {
         num: `${d} दिन`,
@@ -171,7 +171,7 @@ export function homeCopy(lang: Lang, name: string, demo: number) {
     gallery: {
       title: "Pokhara learns here",
       lead: "From Lakeside to Lamachaur, our tutors teach in homes all around the valley, and online wherever you are.",
-      captions: ["After class, before tuition", "Confidence grows with practice", "Nursery to Bachelor", "Tuition at your home", "All around the valley", "Phewa Lake, Pokhara"],
+      captions: ["After class, before tuition", "Confidence grows with practice", "Nursery to Bachelor", "Paragliding over Phewa Lake", "Kaski and the Pokhara valley from Sarangkot"],
     },
     stat: {
       num: `${d} days`,
