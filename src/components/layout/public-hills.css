@@ -283,6 +283,12 @@
   .hl-finder__count { flex-shrink: 0; margin-top: 10px; }
   .hl-areas__map { position: relative; top: 0; align-self: start; }
 }
+@media (max-width: 1040px) {
+  /* tablet/phone: keep the area list short, scroll it inside the panel */
+  .hl-finder__areas { max-height: 212px; align-content: flex-start; overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 18px 0; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.3) transparent; mask-image: linear-gradient(180deg, transparent 0, #000 8px, #000 calc(100% - 30px), transparent); }
+  .hl-finder__areas::-webkit-scrollbar { width: 5px; }
+  .hl-finder__areas::-webkit-scrollbar-thumb { border-radius: 5px; background: rgb(255 255 255 / 0.28); }
+}
 @media (max-width: 1040px) { .hl-finder { grid-template-columns: 1fr; } .hl-areas__map { position: relative; top: 0; order: -1; } .hl-areas__head { grid-template-columns: 1fr; } }
 .hl-areas__swipe { display: none; }
 @media (max-width: 640px) { .hl-areas__map { margin-inline: -8px; padding: 4px; border-radius: 18px; } .hl-finder__panel { padding: 14px; border-radius: 20px; } .hl-finder__search { height: 54px; } .hl-finder__zone { font-size: 0.78rem; padding: 9px 10px; } }
