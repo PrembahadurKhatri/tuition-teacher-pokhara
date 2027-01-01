@@ -17,15 +17,10 @@ import { toNepaliDigits } from "@/lib/lang";
 export const dynamic = "force-dynamic";
 
 const GALLERY = [
-  { src: "/photos/students-talking.webp", credit: undefined as string | undefined, alt: "Two schoolgirls in uniform talking in class" },
+  { src: "/photos/students-talking.webp", alt: "Two schoolgirls in uniform talking in class" },
   { src: "/photos/students-smiling.webp", alt: "Two smiling schoolgirls making peace signs" },
   { src: "/photos/students-classroom.webp", alt: "Children in blue school uniforms in a classroom" },
-  { src: "/photos/phewa-paragliding.webp", alt: "Paragliders over Phewa Lake" },
-  {
-    src: "/photos/kaski-valley.webp",
-    alt: "Pokhara valley and the Annapurna range with Machhapuchhre, seen from Sarangkot",
-    credit: "Photo: Dhilung Kirat, CC BY 2.0",
-  },
+  { src: "/photos/tutor-at-home.webp", alt: "A tutor helping a student with her notebook at home" },
 ];
 
 /** Hero photo: a wide crop for desktop, a tall portrait crop for phones. */
@@ -212,11 +207,10 @@ export default async function HomePage() {
                   src={g.src}
                   alt={g.alt}
                   fill
-                  sizes={i === 0 || i >= 3 ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 900px) 50vw, 25vw"}
+                  sizes={i === 3 ? "100vw" : i === 0 ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 900px) 50vw, 25vw"}
                 />
                 <figcaption>
                   {t.gallery.captions[i]}
-                  {g.credit && <small className="hl-photo__credit">{g.credit}</small>}
                 </figcaption>
               </figure>
             ))}

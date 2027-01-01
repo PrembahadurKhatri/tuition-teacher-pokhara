@@ -178,8 +178,8 @@
 .hl-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 240px; gap: 14px; margin-top: 40px; }
 .hl-gallery__item--1 { grid-column: span 2; grid-row: span 2; }
 .hl-gallery__item--2, .hl-gallery__item--3 { grid-row: span 2; }
-.hl-gallery__item--4, .hl-gallery__item--5 { grid-column: span 2; }
-.hl-photo__credit { display: block; margin-top: 2px; font-size: 0.68rem; font-weight: 500; opacity: 0.75; }
+.hl-gallery__item--4 { grid-column: 1 / -1; grid-row: span 2; }
+.hl-gallery__item--4 img { object-position: 56% 40%; }
 
 /* free demo band */
 .hl-stat { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(70px, 10vw, 130px); color: #fff; background: #1a1838; }
