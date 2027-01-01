@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "functions": {
+    "/_middleware": {
+      "runtime": "nodejs",
+      "matchers": [
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/admin(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/admin"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/admin(?:\\/((?:[^\\/#\\?]+?)(?:\\/(?:[^\\/#\\?]+?))*))?(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/admin/:path*"
+        }
+      ]
+    },
+    "/api/agreement": {
+      "maxDuration": 30
+    },
+    "/api/agreements/[id]/citizenship": {},
+    "/api/agreements/[id]/text": {},
+    "/api/analytics": {},
+    "/api/applications": {
+      "maxDuration": 30
+    },
+    "/api/auth/login": {},
+    "/api/auth/password": {},
+    "/api/auth/profile": {},
+    "/api/hires/[id]": {},
+    "/api/revenue/export": {},
+    "/api/revenue/snapshots": {},
+    "/api/settings": {},
+    "/api/tutors": {},
+    "/api/tutors/[id]": {},
+    "/api/tutors/[id]/cv": {},
+    "/api/tutors/[id]/hires": {},
+    "/api/tutors/[id]/notes": {},
+    "/api/tutors/[id]/status": {},
+    "/api/tutors/export": {},
+    "/api/uploads/logo": {}
+  }
+}

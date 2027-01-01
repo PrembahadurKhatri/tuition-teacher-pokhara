@@ -1,0 +1,3 @@
+module.exports=[33354,(a,b,c)=>{"use strict";c._=function(a){return a&&a.__esModule?a:{default:a}}},88444,a=>{"use strict";var b=a.i(64831);let c={name:"printer",size:24,node:[["path",{d:"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2",key:"143wyd"}],["path",{d:"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6",key:"1itne7"}],["rect",{x:"6",y:"14",width:"12",height:"8",rx:"1",key:"1ue0tg"}]]};c.node;let d=(0,b.f)(c);a.s(["f",0,d],88444)},41424,a=>{"use strict";var b=a.i(87924),c=a.i(88444),d=a.i(99570);a.s(["PrintButton",0,function({label:a="Print / Save as PDF"}){return(0,b.jsxs)(d.f,{onClick:()=>window.print(),children:[(0,b.jsx)(c.f,{"aria-hidden":!0})," ",a]})}])}];
+
+//# sourceMappingURL=_0xj40vzt8csg5._.js.map

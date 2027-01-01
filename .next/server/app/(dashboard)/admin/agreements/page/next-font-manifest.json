@@ -1,0 +1,10 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/src/app/(dashboard)/admin/agreements/page": [
+      "static/media/Geist_Variable-s.p.20f3xrkj613ah.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

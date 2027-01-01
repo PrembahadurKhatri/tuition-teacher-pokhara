@@ -1,0 +1,12 @@
+var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/tutors/[id]/hires/route.js")
+R.c("server/chunks/[root-of-the-server]__1khe79q661nk8._.js")
+R.c("server/chunks/[root-of-the-server]__1sdwxram84f4d._.js")
+R.c("server/chunks/src_lib_data_tutors_ts_0i-jr3bz7oatu._.js")
+R.c("server/chunks/_1rtk0lxnr2ezq._.js")
+R.c("server/chunks/[root-of-the-server]__1v1-l-83czzsr._.js")
+R.c("server/chunks/node_modules_zod_v4_classic_external_0_xnhi7_4vmfh.js")
+R.c("server/chunks/src_lib_validations_ts_18kfqcwg1j20a._.js")
+R.c("server/chunks/_0v6ltixfsfa64._.js")
+R.c("server/chunks/_next-internal_server_app_api_tutors_[id]_hires_route_actions_101jvgk843wiw.js")
+R.m(798)
+module.exports=R.m(798).exports

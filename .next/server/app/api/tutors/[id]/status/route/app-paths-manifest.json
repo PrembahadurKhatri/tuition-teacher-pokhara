@@ -1,0 +1,3 @@
+{
+  "/api/tutors/[id]/status/route": "app/api/tutors/[id]/status/route.js"
+}
