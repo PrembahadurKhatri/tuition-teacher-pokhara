@@ -83,6 +83,13 @@ export function homeCopy(lang: Lang, name: string, demo: number) {
         ],
         cta: "शिक्षक खोज्नुहोस्",
       },
+      areas: {
+        kicker: "हामी कहाँ पढाउँछौं",
+        title: "पोखराभरि शिक्षक",
+        lead: "हेम्जादेखि बेगनाससम्म, सराङकोटदेखि चौथेसम्म, पोखरा महानगरपालिकाको जुनसुकै ठाउँमा तपाईंको घर नजिकै शिक्षक मिलाइदिन्छौं।",
+        swipe: "← नक्सा सार्नुहोस् →",
+        note: "तपाईंको ठाउँ सूचीमा छैन? पोखराका सबै वडामा सेवा छ, सोध्नुहोस्। पोखराबाहिर हुनुहुन्छ भने अनलाइन कक्षा छ।",
+      },
       subjects: [
         { title: "नर्सरीदेखि स्नातकसम्म", text: "पहिलो अक्षरदेखि विश्वविद्यालयसम्म, हरेक कक्षा।" },
         { title: "गणित र ऐच्छिक गणित", text: "गन्तीदेखि SEE, +2 र स्नातकसम्म।" },
@@ -183,6 +190,13 @@ export function homeCopy(lang: Lang, name: string, demo: number) {
         { title: "At home or online, at your time", text: "Morning, day or evening classes at home, or live online classes from anywhere." },
       ],
       cta: "Find a tutor",
+    },
+    areas: {
+      kicker: "Where we teach",
+      title: "Tutors all over Pokhara",
+      lead: "From Hemja to Begnas and Sarangkot to Chauthe, we find a tutor near your home anywhere in Pokhara Metropolitan City.",
+      swipe: "← Swipe the map →",
+      note: "Don't see your area? We cover every ward of Pokhara, just ask. Outside Pokhara? Online classes are available.",
     },
     subjects: [
       { title: "Nursery to Bachelor", text: "Every class, from the first alphabet to university." },

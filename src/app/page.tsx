@@ -23,7 +23,7 @@ import { FacebookIcon, TikTokIcon } from "@/components/layout/social";
 import { MessageComposer } from "@/components/home/message-composer";
 import { WhatsAppIcon } from "@/components/home/whatsapp-icon";
 import { Ridge } from "@/components/layout/ridge";
-import { PokharaMap } from "@/components/home/pokhara-map";
+import { AREAS, PokharaMap } from "@/components/home/pokhara-map";
 import { DEMO_FREE_DAYS, FACEBOOK_URL, TIKTOK_URL } from "@/lib/constants";
 import { contactFrom, whatsappLink } from "@/lib/contact";
 import { getLang } from "@/lib/i18n";
@@ -214,9 +214,6 @@ export default async function HomePage() {
               <figcaption>{t.parents.caption}</figcaption>
             </figure>
             <div className="hl-infocard">
-              <div className="hl-infocard__map">
-                <PokharaMap lang={lang} label={t.parents.mapLabel} />
-              </div>
               <div className="hl-infocard__list">
                 <h3>{t.parents.cardTitle}</h3>
                 <ul>
@@ -229,6 +226,33 @@ export default async function HomePage() {
                 </ul>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── areas we cover ───────────────────── */}
+      <section id="areas" className="hl-section hl-areas" aria-labelledby="areas-title">
+        <div className="hl-wrap hl-areas__grid">
+          <div className="hl-areas__text">
+            <p className="hl-kicker">{t.areas.kicker}</p>
+            <h2 id="areas-title" className="hl-display">
+              {t.areas.title}
+            </h2>
+            <p className="hl-section__lead">{t.areas.lead}</p>
+            <ul className="hl-areas__chips">
+              {AREAS.map((a) => (
+                <li key={a.en}>{lang === "ne" ? a.ne : a.en}</li>
+              ))}
+            </ul>
+            <p className="hl-areas__note">{t.areas.note}</p>
+          </div>
+          <div className="hl-areas__map">
+            <div className="hl-areas__scroll" data-map-scroll>
+              <PokharaMap lang={lang} label={t.parents.mapLabel} />
+            </div>
+            <p className="hl-areas__swipe" aria-hidden>
+              {t.areas.swipe}
+            </p>
           </div>
         </div>
       </section>
@@ -445,6 +469,8 @@ export default async function HomePage() {
           <iframe
             title="Map: Asva Lab Pvt. Ltd., Pokhara"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4266.207000245579!2d83.98442891175787!3d28.222468075789855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399595148b24d84b%3A0x6dd97d8640113292!2sAsva%20Lab%20Pvt.%20Ltd.!5e1!3m2!1sen!2snp!4v1798797771841!5m2!1sen!2snp"
+            width="100%"
+            height="100%"
             allowFullScreen
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
