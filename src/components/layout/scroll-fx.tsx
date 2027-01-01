@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
  * Page-wide motion for the public site:
  *  - scroll reveals (rise, zoom, flip, slide) with a stagger between siblings
  *  - 3D tilt that follows the pointer on cards and photos
- *  - parallax on the hero photo and the Himalaya divider
+ *  - parallax on the hero photo
  *  - a yellow scroll-progress bar at the top
  * Everything is skipped when the visitor prefers reduced motion, and content
  * stays visible if JavaScript never runs (the hidden state is added by JS).
@@ -19,9 +19,11 @@ const REVEALS: [selector: string, variant: string][] = [
   [".hl-why__cta, .hl-hero__cta", "rise"],
   [".hl-duo > .hl-photo, .hl-gallery__item, .hl-nepali__photo, .hl-band__photo", "zoom"],
   [".hl-infocard", "right"],
+  [".hl-areas__chips li", "pop"],
+  [".hl-areas__map", "rise"],
   [".hl-stat__inner > *", "pop"],
   [".hl-steps li, .hl-faq__list details, .hl-find li", "left"],
-  [".hl-composer, .hl-find__map", "right"],
+  [".hl-composer", "right"],
   [".hl-footer__grid > *, .hl-sheet, .hl-aside > *", "rise"],
 ];
 
@@ -31,6 +33,11 @@ export function ScrollFx() {
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // start the swipeable phone map centred on our office (New Road, x 282 of 760)
+    document.querySelectorAll<HTMLElement>("[data-map-scroll]").forEach((el) => {
+      if (el.scrollWidth > el.clientWidth) el.scrollLeft = el.scrollWidth * (282 / 760) - el.clientWidth / 2;
+    });
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const root = document.documentElement;
     root.classList.add("fx-on");
@@ -54,7 +61,8 @@ export function ScrollFx() {
         // stagger among siblings that also animate
         const sibs = el.parentElement ? Array.from(el.parentElement.children) : [el];
         const i = sibs.filter((s) => s.matches(sel)).indexOf(el);
-        el.style.setProperty("--fx-d", `${Math.min(Math.max(i, 0), 8) * 90}ms`);
+        const step = variant === "pop" && el.tagName === "LI" ? 25 : 90;
+        el.style.setProperty("--fx-d", `${Math.min(Math.max(i, 0), 30) * step > 900 ? 900 : Math.max(i, 0) * step}ms`);
         el.dataset.fx = variant;
         io.observe(el);
       });
@@ -88,7 +96,6 @@ export function ScrollFx() {
 
     // ── parallax + progress ──
     const hero = document.querySelector<HTMLElement>(".hl-hero__img");
-    const ridges = Array.from(document.querySelectorAll<HTMLElement>(".hl-ridge__img"));
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -96,10 +103,6 @@ export function ScrollFx() {
         const y = window.scrollY;
         const vh = window.innerHeight;
         if (hero && y < vh * 1.2) hero.style.setProperty("--py", `${(y * 0.35).toFixed(1)}px`);
-        for (const r of ridges) {
-          const top = r.getBoundingClientRect().top;
-          if (top > -200 && top < vh + 200) r.style.setProperty("--py", `${((top - vh / 2) * 0.12).toFixed(1)}px`);
-        }
         const max = root.scrollHeight - vh;
         if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
       });
