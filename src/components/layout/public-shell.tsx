@@ -3,7 +3,6 @@ import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { FacebookIcon, TikTokIcon } from "./social";
 import { LangToggle } from "./lang-toggle";
-import { Ridge } from "./ridge";
 import { WhatsAppIcon } from "@/components/home/whatsapp-icon";
 import { COMPANY, FACEBOOK_URL, TIKTOK_URL, type AgencySettings } from "@/lib/constants";
 import { contactFrom } from "@/lib/contact";
@@ -82,7 +81,6 @@ export function PublicShell({
       </a>
 
       <footer className="hl-footer">
-        <Ridge />
         <div className="hl-wrap hl-footer__grid">
           <div className="hl-footer__brand">
             <span className="hl-footer__logo">
