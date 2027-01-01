@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ScrollFx } from "./scroll-fx";
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { FacebookIcon, TikTokIcon } from "./social";
@@ -80,6 +81,7 @@ export function PublicShell({
         <WhatsAppIcon />
       </a>
 
+      <ScrollFx />
       <footer className="hl-footer">
         <div className="hl-wrap hl-footer__grid">
           <div className="hl-footer__brand">

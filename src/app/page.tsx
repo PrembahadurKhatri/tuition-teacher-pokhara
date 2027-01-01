@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Image, { getImageProps } from "next/image";
 import {
@@ -71,9 +72,20 @@ export default async function HomePage() {
       {/* ── hero ─────────────────────────────── */}
       <section className="hl-hero" aria-labelledby="hero-title">
         <HeroPhoto />
+        <div className="hl-hero__fx" aria-hidden>
+          {Array.from({ length: 14 }, (_, i) => (
+            <span key={i} style={{ "--i": i } as React.CSSProperties} />
+          ))}
+        </div>
         <div className="hl-wrap hl-hero__inner">
-          <h1 id="hero-title" className="hl-display">
-            {t.hero.title}
+          <h1 id="hero-title" className="hl-display hl-hero__title" aria-label={t.hero.title}>
+            {t.hero.title.split(" ").map((word, i) => (
+              <Fragment key={i}>
+                <span className="hl-word" style={{ "--i": i } as React.CSSProperties} aria-hidden>
+                  <span>{word}</span>
+                </span>{" "}
+              </Fragment>
+            ))}
           </h1>
           <p className="hl-hero__lead">{t.hero.lead}</p>
           <div className="hl-hero__cta">
@@ -87,8 +99,8 @@ export default async function HomePage() {
             </Link>
           </div>
           <ul className="hl-hero__chips">
-            {t.hero.chips.map((c) => (
-              <li key={c}>
+            {t.hero.chips.map((c, i) => (
+              <li key={c} style={{ "--i": i } as React.CSSProperties}>
                 <Check aria-hidden />
                 {c}
               </li>
@@ -96,6 +108,22 @@ export default async function HomePage() {
           </ul>
         </div>
       </section>
+
+      {/* ── subjects ticker ───────────────────── */}
+      <div className="hl-ticker" aria-hidden>
+        <div className="hl-ticker__track">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="hl-ticker__set">
+              {[...t.subjects.map((s) => s.title), ...t.hero.chips].map((word, i) => (
+                <span key={i}>
+                  {word}
+                  <b>✦</b>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ── why choose us ────────────────────── */}
       <section id="why" className="hl-section hl-why" aria-labelledby="why-title">
