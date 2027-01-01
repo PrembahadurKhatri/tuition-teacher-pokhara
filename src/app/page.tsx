@@ -32,6 +32,27 @@ import { toNepaliDigits } from "@/lib/lang";
 
 export const dynamic = "force-dynamic";
 
+/**
+ * Snowflakes for the hero (Machhapuchhre is behind it). Positions, sizes and
+ * timings come from a fixed seed so server and client render the same thing.
+ */
+const SNOW: React.CSSProperties[] = Array.from({ length: 46 }, (_, i) => {
+  const r = (n: number) => {
+    const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  const size = 2 + r(1) * 5;
+  return {
+    "--x": `${(r(2) * 100).toFixed(2)}%`,
+    "--s": `${size.toFixed(1)}px`,
+    "--o": (0.45 + r(3) * 0.5).toFixed(2),
+    "--dur": `${(8 + r(4) * 10).toFixed(1)}s`,
+    "--delay": `${(-r(5) * 18).toFixed(1)}s`,
+    "--sway": `${(10 + r(6) * 40).toFixed(0)}px`,
+    "--blur": size > 5 ? "1px" : "0px",
+  } as React.CSSProperties;
+});
+
 /** Icons for the "why choose us" cards, in the same order as the copy. */
 const WHY_ICONS = [GraduationCap, UserCheck, Home, Gift, Target, ClipboardList, RefreshCw, Laptop];
 
@@ -72,9 +93,9 @@ export default async function HomePage() {
       {/* ── hero ─────────────────────────────── */}
       <section className="hl-hero" aria-labelledby="hero-title">
         <HeroPhoto />
-        <div className="hl-hero__fx" aria-hidden>
-          {Array.from({ length: 14 }, (_, i) => (
-            <span key={i} style={{ "--i": i } as React.CSSProperties} />
+        <div className="hl-hero__snow" aria-hidden>
+          {SNOW.map((f, i) => (
+            <span key={i} style={f} />
           ))}
         </div>
         <div className="hl-wrap hl-hero__inner">
@@ -127,6 +148,7 @@ export default async function HomePage() {
 
       {/* ── why choose us ────────────────────── */}
       <section id="why" className="hl-section hl-why" aria-labelledby="why-title">
+        <div className="hl-why__glow" aria-hidden />
         <div className="hl-wrap">
           <div className="hl-split-head">
             <div>
@@ -140,8 +162,17 @@ export default async function HomePage() {
           <ul className="hl-why__grid">
             {t.why.items.map((item, i) => {
               const Icon = WHY_ICONS[i];
+              const num = String(i + 1).padStart(2, "0");
               return (
-                <li key={item.title} className="hl-why__card">
+                <li key={item.title} className={`hl-why__card hl-why__card--${i + 1}`}>
+                  <span className="hl-why__num" aria-hidden>
+                    {lang === "ne" ? toNepaliDigits(num) : num}
+                  </span>
+                  {i === 3 && (
+                    <span className="hl-why__big" aria-hidden>
+                      {lang === "ne" ? toNepaliDigits(String(DEMO_FREE_DAYS)) : DEMO_FREE_DAYS}
+                    </span>
+                  )}
                   <span className="hl-why__icon">
                     <Icon aria-hidden />
                   </span>
