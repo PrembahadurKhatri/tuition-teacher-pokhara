@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { ArrowRight, Check, Mail, MapPin, Phone, Plus } from "lucide-react";
 import { getSettings } from "@/lib/data/settings";
 import { PublicShell } from "@/components/layout/public-shell";
@@ -31,6 +31,25 @@ const GALLERY = [
   { src: "/photos/phewa-boats.webp", alt: "Colourful boats on Phewa Lake" },
 ];
 
+/** Hero photo: a wide crop for desktop, a tall portrait crop for phones. */
+function HeroPhoto() {
+  const common = { alt: "", sizes: "100vw", quality: 72 };
+  const {
+    props: { srcSet: desktop },
+  } = getImageProps({ ...common, src: "/photos/hero-desktop.webp", width: 1920, height: 1080 });
+  const {
+    props: { srcSet: mobile, ...rest },
+  } = getImageProps({ ...common, src: "/photos/hero-mobile.webp", width: 900, height: 1600 });
+  return (
+    <picture>
+      <source media="(min-width: 768px)" srcSet={desktop} />
+      <source media="(max-width: 767px)" srcSet={mobile} />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- decorative; alt="" comes from rest */}
+      <img {...rest} className="hl-hero__img" loading="eager" fetchPriority="high" />
+    </picture>
+  );
+}
+
 export default async function HomePage() {
   const [settings, lang] = await Promise.all([getSettings(), getLang()]);
   const contact = contactFrom(settings);
@@ -41,7 +60,7 @@ export default async function HomePage() {
     <PublicShell settings={settings} lang={lang} overlay>
       {/* ── hero ─────────────────────────────── */}
       <section className="hl-hero" aria-labelledby="hero-title">
-        <Image src="/photos/hero-machhapuchhre.webp" alt="" fill priority sizes="100vw" className="hl-hero__img" />
+        <HeroPhoto />
         <div className="hl-wrap hl-hero__inner">
           <h1 id="hero-title" className="hl-display">
             {t.hero.title}
