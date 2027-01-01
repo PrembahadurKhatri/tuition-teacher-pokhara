@@ -1,76 +1,84 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useState } from "react";
 import { Mail } from "lucide-react";
 import { WhatsAppIcon } from "./whatsapp-icon";
-
-const LEVELS = ["Not sure yet", "Grade 1–5", "Grade 6–8", "Grade 9–10 (SEE)", "+2 / A-Level", "Bachelor"];
-const TOPICS = ["Home tuition", "Online tuition", "Exam preparation", "Demo class"];
+import { composerCopy } from "@/lib/copy";
+import type { Lang } from "@/lib/lang";
 
 /**
  * Parents write a short request; it opens in WhatsApp (or email) with the
- * message already typed. Nothing is stored on our side.
+ * message already typed. Nothing is stored on our side. Class and topics are
+ * kept as indexes so a language switch keeps the visitor's choices.
  */
-export function MessageComposer({ whatsapp, email }: { whatsapp: string; email: string }) {
+export function MessageComposer({
+  whatsapp,
+  email,
+  agency,
+  lang,
+}: {
+  whatsapp: string;
+  email: string;
+  agency: string;
+  lang: Lang;
+}) {
+  const t = composerCopy(lang);
   const id = useId();
   const [name, setName] = useState("");
   const [subject, setSubject] = useState("");
-  const [level, setLevel] = useState(LEVELS[0]);
+  const [level, setLevel] = useState(0);
   const [area, setArea] = useState("");
-  const [topics, setTopics] = useState<string[]>([TOPICS[0]]);
+  const [topics, setTopics] = useState<number[]>([0]);
 
-  const message = useMemo(() => {
-    const who = name.trim() ? `I'm ${name.trim()}.` : "I'm [your name].";
-    const what = subject.trim() || "[subject]";
-    const lvl = level === LEVELS[0] ? "" : ` for ${level}`;
-    const where = area.trim() ? ` We live in ${area.trim()}.` : "";
-    const ask = topics.length ? ` I'd like to ask about: ${topics.join(", ").toLowerCase()}.` : "";
-    return `Namaste Tuition Teacher Pokhara, ${who} I'm looking for a ${what} tutor${lvl}.${where}${ask}`;
-  }, [name, subject, level, area, topics]);
+  const message = t.message({
+    agency,
+    name: name.trim(),
+    subject: subject.trim(),
+    level: level === 0 ? null : t.levels[level],
+    area: area.trim(),
+    topics: topics.map((i) => t.topics[i]),
+  });
 
-  const toggle = (t: string) => setTopics((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]));
+  const toggle = (i: number) => setTopics((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i]));
 
   return (
     <form className="hl-composer" onSubmit={(e) => e.preventDefault()} aria-labelledby={`${id}-t`}>
-      <h3 id={`${id}-t`}>Write your message</h3>
+      <h3 id={`${id}-t`}>{t.title}</h3>
       <div className="hl-field">
-        <label htmlFor={`${id}-name`}>Your name</label>
+        <label htmlFor={`${id}-name`}>{t.name}</label>
         <input id={`${id}-name`} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
       </div>
       <div className="hl-field-row">
         <div className="hl-field">
-          <label htmlFor={`${id}-sub`}>Subject</label>
+          <label htmlFor={`${id}-sub`}>{t.subject}</label>
           <input
             id={`${id}-sub`}
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            placeholder="Maths, Science…"
+            placeholder={t.subjectPh}
           />
         </div>
         <div className="hl-field">
-          <label htmlFor={`${id}-lvl`}>Class</label>
-          <select id={`${id}-lvl`} value={level} onChange={(e) => setLevel(e.target.value)}>
-            {LEVELS.map((l) => (
-              <option key={l}>{l}</option>
+          <label htmlFor={`${id}-lvl`}>{t.level}</label>
+          <select id={`${id}-lvl`} value={level} onChange={(e) => setLevel(Number(e.target.value))}>
+            {t.levels.map((l, i) => (
+              <option key={l} value={i}>
+                {l}
+              </option>
             ))}
           </select>
         </div>
       </div>
       <div className="hl-field">
-        <label htmlFor={`${id}-area`}>Your area in Pokhara</label>
-        <input
-          id={`${id}-area`}
-          value={area}
-          onChange={(e) => setArea(e.target.value)}
-          placeholder="Lakeside, Chipledhunga, Bagar…"
-        />
+        <label htmlFor={`${id}-area`}>{t.area}</label>
+        <input id={`${id}-area`} value={area} onChange={(e) => setArea(e.target.value)} placeholder={t.areaPh} />
       </div>
       <fieldset className="hl-field">
-        <legend>What you want to ask about</legend>
+        <legend>{t.ask}</legend>
         <div className="hl-chips">
-          {TOPICS.map((t) => (
-            <button type="button" key={t} aria-pressed={topics.includes(t)} onClick={() => toggle(t)}>
-              {t}
+          {t.topics.map((label, i) => (
+            <button type="button" key={label} aria-pressed={topics.includes(i)} onClick={() => toggle(i)}>
+              {label}
             </button>
           ))}
         </div>
@@ -86,14 +94,14 @@ export function MessageComposer({ whatsapp, email }: { whatsapp: string; email: 
           rel="noopener noreferrer"
         >
           <WhatsAppIcon />
-          Send on WhatsApp
+          {t.whatsapp}
         </a>
         <a
           className="hl-btn hl-btn--line"
-          href={`mailto:${email}?subject=${encodeURIComponent("Looking for a tutor")}&body=${encodeURIComponent(message)}`}
+          href={`mailto:${email}?subject=${encodeURIComponent(t.emailSubject)}&body=${encodeURIComponent(message)}`}
         >
           <Mail aria-hidden />
-          Send by email
+          {t.email}
         </a>
       </div>
     </form>

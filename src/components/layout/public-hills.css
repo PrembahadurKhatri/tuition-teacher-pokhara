@@ -46,19 +46,29 @@
 .hl-btn--line { border-color: var(--hl-blue); color: var(--hl-blue); background: #fff; }
 .hl-btn--line:hover { background: #f1f4ff; }
 .hl-btn--sm { min-height: 42px; padding: 0 16px; font-size: 0.9rem; }
+.hl-btn--wa { background: #25d366; color: #0b3d1f; box-shadow: 0 3px 0 #1a9c4b; }
+.hl-btn--wa:hover { background: #2fe374; }
 .hl-textlink { color: var(--hl-blue); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--hl-sun); }
 
 /* ── header ───────────────────────────────── */
 .hl-header { position: sticky; top: 0; z-index: 50; background: var(--hl-blue-deep); color: #fff; }
 .hl-header--overlay { position: absolute; left: 0; right: 0; background: linear-gradient(180deg, rgb(10 16 90 / 0.55), transparent); }
 .hl-header__row { display: flex; align-items: center; gap: 24px; min-height: 84px; }
-.hl-logo { display: block; flex-shrink: 0; padding: 5px 10px; border-radius: 10px; background: #fff; box-shadow: 0 6px 20px -8px rgb(0 0 0 / 0.4); }
-.hl-logo img { height: 52px; width: auto; }
+.hl-logo { display: block; flex-shrink: 0; overflow: hidden; border-radius: 10px; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18), 0 8px 22px -8px rgb(0 0 0 / 0.55); }
+.hl-logo img { display: block; height: 60px; width: auto; }
 .hl-nav { display: flex; gap: 26px; margin-left: auto; }
 .hl-nav a { color: #fff; font-weight: 700; font-size: 0.92rem; text-decoration: none; padding-block: 6px; border-bottom: 2px solid transparent; }
 .hl-nav a:hover { border-bottom-color: var(--hl-sun); }
 .hl-header__actions { display: flex; gap: 10px; }
 .hl-header .hl-btn--ghost { background: transparent; }
+
+/* language toggle */
+.hl-lang { display: inline-flex; padding: 3px; border-radius: 8px; border: 2px solid rgb(255 255 255 / 0.9); }
+.hl-lang button { min-width: 38px; height: 32px; padding: 0 8px; border: 0; border-radius: 5px; background: transparent; color: #fff; font: 800 0.85rem/1 var(--font-geist), var(--font-nepali), sans-serif; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.hl-lang button[lang="ne"] { font-family: var(--hl-nepali); font-size: 1rem; }
+.hl-lang button[aria-pressed="true"] { background: #fff; color: var(--hl-blue); }
+.hl-lang button:not([aria-pressed="true"]):hover { background: rgb(255 255 255 / 0.14); }
+.hl-lang[aria-busy="true"] { opacity: 0.7; }
 
 /* ── hero ─────────────────────────────────── */
 .hl-hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: min(100svh, 860px); padding: 130px 0 90px; overflow: hidden; background: var(--hl-blue-deep); }
@@ -68,6 +78,9 @@
 .hills .hl-hero h1 { max-width: 13ch; color: #fff; font-size: clamp(2.3rem, 5.2vw, 4.4rem); text-wrap: balance; }
 .hl-hero__lead { max-width: 34rem; margin-top: 22px; font-size: clamp(1.02rem, 0.4vw + 0.95rem, 1.18rem); line-height: 1.6; color: rgb(255 255 255 / 0.92); }
 .hl-hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.hl-hero__chips { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+.hl-hero__chips li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; background: rgb(8 14 70 / 0.42); border: 1px solid rgb(255 255 255 / 0.25); color: #fff; font-size: 0.86rem; font-weight: 700; backdrop-filter: blur(6px); }
+.hl-hero__chips svg { width: 15px; height: 15px; color: var(--hl-sun); }
 
 /* ── generic sections ─────────────────────── */
 .hl-section { padding-block: clamp(64px, 9vw, 120px); }
@@ -189,8 +202,8 @@
 /* ── footer ───────────────────────────────── */
 .hl-footer { margin-top: auto; background: var(--hl-maroon); color: rgb(255 255 255 / 0.85); }
 .hl-footer__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; padding-block: 56px 40px; }
-.hl-footer__logo { display: inline-block; padding: 6px 12px; border-radius: 10px; background: #fff; }
-.hl-footer__logo img { height: 64px; width: auto; }
+.hl-footer__logo { display: inline-block; overflow: hidden; border-radius: 12px; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15); }
+.hl-footer__logo img { display: block; height: 96px; width: auto; }
 .hl-footer__brand p { max-width: 22rem; margin-top: 16px; line-height: 1.55; }
 .hl-footer__social { display: flex; gap: 10px; margin-top: 18px; }
 .hl-footer__social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: rgb(255 255 255 / 0.12); color: #fff; transition: background 0.15s; }
@@ -209,6 +222,15 @@
 .hl-footer__owner img { width: 92px; height: auto; padding: 5px 9px; border-radius: 8px; background: #fff; box-sizing: content-box; }
 .hl-footer__owner strong { color: #fff; }
 .hl-footer__owner:hover span { text-decoration: underline; }
+.hl-footer__designer a { color: var(--hl-sun); font-weight: 800; text-decoration: none; }
+.hl-footer__designer a:hover { text-decoration: underline; }
+
+/* Nepali mode: Mukta for text and headings (Latin falls back to Geist) */
+.hills[data-lang="ne"] { font-family: var(--hl-nepali); }
+.hills[data-lang="ne"] .hl-display { font-family: var(--hl-nepali) !important; letter-spacing: 0 !important; line-height: 1.22; }
+.hills[data-lang="ne"] .hl-stat__num { font-family: var(--hl-nepali); letter-spacing: 0; }
+.hills[data-lang="ne"] .hl-nav a { font-size: 1rem; }
+.hills[data-lang="ne"] .hl-steps li::before, .hills[data-lang="ne"] .hl-aside__card li::before { font-family: var(--hl-nepali); }
 
 /* ── inner pages (registration, success) ──── */
 .hl-page-hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(48px, 7vw, 88px) 0 clamp(120px, 14vw, 170px); background: var(--hl-blue-deep); color: #fff; }
@@ -288,7 +310,9 @@
 }
 @media (max-width: 640px) {
   .hl-header__row { min-height: 70px; gap: 12px; }
-  .hl-logo img { height: 40px; }
+  .hl-logo img { height: 46px; }
+  .hl-header__actions { gap: 8px; }
+  .hl-header .hl-btn--sm { width: 42px; padding: 0; }
   .hl-hide-sm { display: none; }
   .hl-infocard { grid-template-columns: minmax(0, 1fr); }
   .hl-infocard__map { min-height: 0; aspect-ratio: 16 / 11; }

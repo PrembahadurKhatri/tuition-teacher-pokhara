@@ -9,10 +9,12 @@ import { FileText, UploadCloud, RefreshCw, X, ShieldCheck, Camera, Loader2 } fro
 import { toast } from "sonner";
 import { applicationFieldsSchema } from "@/lib/validations";
 import { checkCvMeta } from "@/lib/file-validation";
-import { CV_ACCEPT_ATTR, CV_MAX_LABEL } from "@/lib/constants";
+import { CV_ACCEPT_ATTR, CV_MAX_LABEL, MAX_SUBJECTS } from "@/lib/constants";
 import { compressImage } from "@/lib/compress-image";
 import { SubjectPicker } from "./subject-picker";
 import { formatBytes, cn } from "@/lib/utils";
+import { formCopy } from "@/lib/copy";
+import type { Lang } from "@/lib/lang";
 
 const formSchema = applicationFieldsSchema.extend({
   cv: z
@@ -30,7 +32,8 @@ const formSchema = applicationFieldsSchema.extend({
 type FormValues = z.input<typeof formSchema>;
 type FormOutput = z.output<typeof formSchema>;
 
-export function ApplyForm() {
+export function ApplyForm({ lang = "en" }: { lang?: Lang }) {
+  const t = formCopy(lang);
   const router = useRouter();
   const fileInput = useRef<HTMLInputElement>(null);
   const cameraInput = useRef<HTMLInputElement>(null);
@@ -106,14 +109,14 @@ export function ApplyForm() {
             if (field in values) setError(field as keyof FormValues, { message });
           }
         }
-        setServerError(data.error ?? "Something went wrong. Please try again.");
+        setServerError(data.error ?? t.failed);
         toast.error(data.error ?? "Could not submit your application");
         return;
       }
 
       router.push(`/application-success?ref=${encodeURIComponent(data.applicationId)}`);
     } catch {
-      setServerError("Network error. Please check your internet connection and try again.");
+      setServerError(t.network);
     } finally {
       setSubmitting(false);
     }
@@ -130,13 +133,13 @@ export function ApplyForm() {
       <div className="sf-row">
         <div className="sf-field">
           <label className="sf-label" htmlFor="fullName">
-            Full name <span className="sf-req" aria-hidden>*</span>
+            {t.fullName} <span className="sf-req" aria-hidden>*</span>
           </label>
           <input
             className="sf-input"
             id="fullName"
             autoComplete="name"
-            placeholder="Enter your full name"
+            placeholder={t.fullNamePh}
             aria-required="true"
             aria-invalid={!!errors.fullName}
             aria-describedby={errors.fullName ? "fullName-error" : undefined}
@@ -147,7 +150,7 @@ export function ApplyForm() {
 
         <div className="sf-field">
           <label className="sf-label" htmlFor="mobileNumber">
-            Mobile number <span className="sf-req" aria-hidden>*</span>
+            {t.mobile} <span className="sf-req" aria-hidden>*</span>
           </label>
           <div className="sf-prefixed">
             <span className="sf-prefix" aria-hidden>+977</span>
@@ -157,27 +160,27 @@ export function ApplyForm() {
               type="tel"
               inputMode="tel"
               autoComplete="tel-national"
-              placeholder="Enter your mobile number"
+              placeholder={t.mobilePh}
               aria-required="true"
               aria-invalid={!!errors.mobileNumber}
               aria-describedby="mobileNumber-hint"
               {...register("mobileNumber")}
             />
           </div>
-          <FieldMessage id="mobileNumber-hint" error={errors.mobileNumber?.message} hint="10-digit number, e.g. 98XXXXXXXX" />
+          <FieldMessage id="mobileNumber-hint" error={errors.mobileNumber?.message} hint={t.mobileHint} />
         </div>
       </div>
 
       <div className="sf-row">
         <div className="sf-field">
           <label className="sf-label" htmlFor="location">
-            Current location <span className="sf-req" aria-hidden>*</span>
+            {t.location} <span className="sf-req" aria-hidden>*</span>
           </label>
           <input
             className="sf-input"
             id="location"
             autoComplete="address-level2"
-            placeholder="Example: Lakeside, Pokhara"
+            placeholder={t.locationPh}
             aria-required="true"
             aria-invalid={!!errors.location}
             aria-describedby={errors.location ? "location-error" : undefined}
@@ -188,7 +191,7 @@ export function ApplyForm() {
 
         <div className="sf-field">
           <label className="sf-label" htmlFor="expectedSalary">
-            Expected salary <span className="sf-req" aria-hidden>*</span>
+            {t.salary} <span className="sf-req" aria-hidden>*</span>
           </label>
           <div className="sf-prefixed">
             <span className="sf-prefix" aria-hidden>Rs</span>
@@ -197,14 +200,14 @@ export function ApplyForm() {
               id="expectedSalary"
               inputMode="numeric"
               autoComplete="off"
-              placeholder="e.g. 15000"
+              placeholder={t.salaryPh}
               aria-required="true"
               aria-invalid={!!errors.expectedSalary}
               aria-describedby="expectedSalary-hint"
               {...register("expectedSalary")}
             />
           </div>
-          <FieldMessage id="expectedSalary-hint" error={errors.expectedSalary?.message} hint="Per month, in rupees" />
+          <FieldMessage id="expectedSalary-hint" error={errors.expectedSalary?.message} hint={t.salaryHint} />
         </div>
       </div>
 
@@ -214,10 +217,10 @@ export function ApplyForm() {
         render={({ field }) => (
           <div className="sf-field sf-subjects">
             <label className="sf-label" id="subjects-label" htmlFor="subjects">
-              Subjects you can teach <span className="sf-req" aria-hidden>*</span>
+              {t.subjects} <span className="sf-req" aria-hidden>*</span>
             </label>
             <p id="subjects-hint" className="sf-hint">
-              Tap all that apply, or add your own.
+              {t.subjectsHint}
             </p>
             <SubjectPicker
               id="subjects"
@@ -228,6 +231,7 @@ export function ApplyForm() {
               }}
               invalid={!!errors.subjects}
               describedBy="subjects-hint"
+              labels={{ other: t.otherSubject, max: t.maxSubjects(MAX_SUBJECTS), add: t.add }}
             />
             <FieldMessage error={errors.subjects?.message ?? errors.subjects?.root?.message} />
           </div>
@@ -242,7 +246,7 @@ export function ApplyForm() {
           return (
             <div className="sf-field">
               <label className="sf-label" htmlFor="cv">
-                Upload CV / Resume <span className="sf-req" aria-hidden>*</span>
+                {t.cv} <span className="sf-req" aria-hidden>*</span>
               </label>
               <input
                 ref={fileInput}
@@ -271,13 +275,13 @@ export function ApplyForm() {
               />
               {preparing ? (
                 <div className="sf-drop sf-drop--busy" role="status">
-                  <Loader2 className="sf-spin" aria-hidden /> Preparing your photo…
+                  <Loader2 className="sf-spin" aria-hidden /> {t.preparing}
                 </div>
               ) : file ? (
                 <div className={cn("sf-file", errors.cv && "is-invalid")}>
                   {preview ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={preview} alt="Preview of your CV photo" className="sf-file__thumb" />
+                    <img src={preview} alt={t.cvPreview} className="sf-file__thumb" />
                   ) : (
                     <span className="sf-file__icon">
                       <FileText aria-hidden />
@@ -291,9 +295,9 @@ export function ApplyForm() {
                   </div>
                   <button type="button" className="sf-btn sf-btn--ghost" onClick={() => fileInput.current?.click()}>
                     <RefreshCw aria-hidden />
-                    Replace
+                    {t.replace}
                   </button>
-                  <button type="button" className="sf-btn sf-btn--ghost sf-btn--icon" aria-label="Remove file" onClick={clearFile}>
+                  <button type="button" className="sf-btn sf-btn--ghost sf-btn--icon" aria-label={t.remove} onClick={clearFile}>
                     <X aria-hidden />
                   </button>
                 </div>
@@ -315,14 +319,14 @@ export function ApplyForm() {
                 >
                   <UploadCloud className="sf-drop__icon" aria-hidden />
                   <span className="sf-drop__title">
-                    Tap to choose a file<span className="sf-drop__drag"> or drag it here</span>
+                    {t.choose}<span className="sf-drop__drag">{t.drag}</span>
                   </span>
-                  <span className="sf-drop__note">PDF, Word or a photo of your CV, up to {CV_MAX_LABEL}.</span>
+                  <span className="sf-drop__note">{t.cvNote(CV_MAX_LABEL)}</span>
                 </button>
               )}
               {!file && !preparing && (
                 <button type="button" className="sf-btn sf-camera" onClick={() => cameraInput.current?.click()}>
-                  <Camera aria-hidden /> Take a photo of your CV
+                  <Camera aria-hidden /> {t.camera}
                 </button>
               )}
               <FieldMessage error={errors.cv?.message as string | undefined} />
@@ -339,13 +343,12 @@ export function ApplyForm() {
 
       <button type="submit" className="sf-btn sf-btn--primary sf-submit" disabled={submitting} aria-busy={submitting}>
         {submitting && <Loader2 className="sf-spin" aria-hidden />}
-        {submitting ? "Submitting…" : "Submit Application"}
+        {submitting ? t.submitting : t.submit}
       </button>
 
       <p className="sf-privacy">
         <ShieldCheck aria-hidden />
-        Your details and CV are stored securely and are only visible to the Tuition Teacher Pokhara team. We use
-        them solely to contact you about tuition opportunities and never share them publicly.
+        {t.privacy}
       </p>
     </form>
   );

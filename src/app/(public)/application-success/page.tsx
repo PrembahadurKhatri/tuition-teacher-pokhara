@@ -6,6 +6,8 @@ import { getSettings } from "@/lib/data/settings";
 import { PublicShell } from "@/components/layout/public-shell";
 import { CopyText } from "@/components/forms/copy-text";
 import { SocialFollow } from "@/components/layout/social";
+import { getLang } from "@/lib/i18n";
+import { successCopy } from "@/lib/copy";
 
 export const metadata: Metadata = { title: "Application Submitted", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -14,10 +16,11 @@ export default async function SuccessPage({ searchParams }: PageProps<"/applicat
   const { ref } = await searchParams;
   // Only display references that look like ours.
   const reference = typeof ref === "string" && /^TTP-\d{4}-\d{5,}$/.test(ref) ? ref : null;
-  const settings = await getSettings();
+  const [settings, lang] = await Promise.all([getSettings(), getLang()]);
+  const t = successCopy(lang, settings.agencyName);
 
   return (
-    <PublicShell settings={settings}>
+    <PublicShell settings={settings} lang={lang}>
       <section className="hl-page-hero" aria-hidden>
         <Image src="/photos/phewa-paragliding.webp" alt="" fill priority sizes="100vw" className="hl-page-hero__img" />
       </section>
@@ -28,28 +31,25 @@ export default async function SuccessPage({ searchParams }: PageProps<"/applicat
               <span className="hl-success__tick">
                 <CheckCircle2 aria-hidden />
               </span>
-              <h1 className="hl-display">Application submitted!</h1>
-              <p>
-                Thank you for registering with {settings.agencyName}. Your details and CV have been received. We will
-                contact you when a suitable tuition opportunity becomes available.
-              </p>
+              <h1 className="hl-display">{t.title}</h1>
+              <p>{t.text}</p>
 
               {reference && (
                 <div className="hl-success__ref">
-                  <small>Application reference number</small>
+                  <small>{t.ref}</small>
                   <div>
                     <span>{reference}</span>
-                    <CopyText value={reference} label="Copy reference number" />
+                    <CopyText value={reference} label={t.copy} />
                   </div>
-                  <p className="mt-1.5 text-xs">Please keep this number for future reference.</p>
+                  <p className="mt-1.5 text-xs">{t.keep}</p>
                 </div>
               )}
 
-              <SocialFollow />
+              <SocialFollow lang={lang} />
 
               <Link href="/" className="hl-btn hl-btn--blue">
                 <Home aria-hidden />
-                Return to main page
+                {t.home}
               </Link>
             </div>
           </div>

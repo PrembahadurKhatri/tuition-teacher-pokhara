@@ -19,6 +19,7 @@ export function SubjectPicker({
   invalid,
   describedBy,
   compact,
+  labels,
 }: {
   id: string;
   value: string[];
@@ -26,6 +27,8 @@ export function SubjectPicker({
   invalid?: boolean;
   describedBy?: string;
   compact?: boolean;
+  /** Optional translated strings (public form). */
+  labels?: { other: string; max: string; add: string };
 }) {
   const [draft, setDraft] = useState("");
   const has = (s: string) => value.some((v) => v.toLowerCase() === s.toLowerCase());
@@ -109,7 +112,7 @@ export function SubjectPicker({
               if (draft.trim()) addDraft();
             }
           }}
-          placeholder={full ? `Maximum ${MAX_SUBJECTS} subjects` : "Other subject, e.g. Music, Drawing, IELTS"}
+          placeholder={full ? (labels?.max ?? `Maximum ${MAX_SUBJECTS} subjects`) : (labels?.other ?? "Other subject, e.g. Music, Drawing, IELTS")}
           className={compact ? "h-9" : "h-11 text-base sm:text-sm"}
           aria-invalid={invalid}
         />
@@ -120,7 +123,7 @@ export function SubjectPicker({
           disabled={!draft.trim() || full}
           onClick={addDraft}
         >
-          <Plus aria-hidden /> Add
+          <Plus aria-hidden /> {labels?.add ?? "Add"}
         </Button>
       </div>
     </div>

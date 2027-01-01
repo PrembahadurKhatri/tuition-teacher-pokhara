@@ -1,20 +1,21 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { BrandLogo } from "./brand";
 import { FacebookIcon, TikTokIcon } from "./social";
+import { LangToggle } from "./lang-toggle";
+import { WhatsAppIcon } from "@/components/home/whatsapp-icon";
 import { COMPANY, FACEBOOK_URL, TIKTOK_URL, type AgencySettings } from "@/lib/constants";
 import { contactFrom } from "@/lib/contact";
+import { shellCopy } from "@/lib/copy";
+import type { Lang } from "@/lib/lang";
 import "./public-studio.css";
 import "./public-hills.css";
 
-const NAV = [
-  { href: "/#parents", label: "For parents" },
-  { href: "/#tutors", label: "For tutors" },
-  { href: "/#steps", label: "How it works" },
-  { href: "/#faq", label: "FAQ" },
-  { href: "/#contact", label: "Contact" },
-];
+const LOGO = { src: "/tuition-logo.webp", width: 480, height: 320 };
+const DESIGNER_URL = "https://prem-khatri.com.np/";
+// Header contact numbers: calls go to one line, WhatsApp to the other.
+const HEADER_CALL = { display: "9856054453", tel: "+9779856054453" };
+const HEADER_WHATSAPP = { display: "9827169125", wa: "9779827169125" };
 
 /**
  * Shared chrome for the public pages. `overlay` floats the header over a
@@ -23,32 +24,52 @@ const NAV = [
 export function PublicShell({
   settings,
   children,
+  lang = "en",
   overlay = false,
 }: {
   settings: AgencySettings;
   children: React.ReactNode;
+  lang?: Lang;
   overlay?: boolean;
 }) {
   const year = new Date().getFullYear();
   const contact = contactFrom(settings);
+  const t = shellCopy(lang);
   return (
-    <div className="studio hills">
+    <div className="studio hills" data-lang={lang} lang={lang}>
       <header className={`hl-header${overlay ? " hl-header--overlay" : ""}`}>
         <div className="hl-wrap hl-header__row">
           <Link href="/" className="hl-logo" aria-label={`${settings.agencyName} home`}>
-            <BrandLogo name={settings.agencyName} logo={settings.logo} className="h-auto" />
+            <Image {...LOGO} alt={settings.agencyName} priority sizes="120px" />
           </Link>
           <nav className="hl-nav" aria-label="Main">
-            {NAV.map((n) => (
+            {t.nav.map((n) => (
               <Link key={n.href} href={n.href}>
                 {n.label}
               </Link>
             ))}
           </nav>
           <div className="hl-header__actions">
-            <a className="hl-btn hl-btn--ghost hl-btn--sm" href={`tel:${contact.tel}`}>
+            <LangToggle lang={lang} />
+            <a
+              className="hl-btn hl-btn--ghost hl-btn--sm"
+              href={`tel:${HEADER_CALL.tel}`}
+              aria-label={`${t.call} ${HEADER_CALL.display}`}
+            >
               <Phone aria-hidden />
-              <span className="hl-hide-sm">Call</span> {contact.phone}
+              <span className="hl-hide-sm">
+                {t.call} {HEADER_CALL.display}
+              </span>
+            </a>
+            <a
+              className="hl-btn hl-btn--wa hl-btn--sm"
+              href={`https://wa.me/${HEADER_WHATSAPP.wa}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp ${HEADER_WHATSAPP.display}`}
+            >
+              <WhatsAppIcon />
+              <span className="hl-hide-sm">WhatsApp {HEADER_WHATSAPP.display}</span>
             </a>
           </div>
         </div>
@@ -61,9 +82,9 @@ export function PublicShell({
         <div className="hl-wrap hl-footer__grid">
           <div className="hl-footer__brand">
             <span className="hl-footer__logo">
-              <BrandLogo name={settings.agencyName} logo={settings.logo} className="h-auto" />
+              <Image {...LOGO} alt={settings.agencyName} sizes="150px" />
             </span>
-            <p>Trusted home tutors for students across Pokhara.</p>
+            <p>{t.tagline}</p>
             <div className="hl-footer__social">
               <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                 <FacebookIcon />
@@ -74,21 +95,11 @@ export function PublicShell({
             </div>
           </div>
           <ul className="hl-footer__links">
-            <li>
-              <Link href="/#parents">Find a tutor</Link>
-            </li>
-            <li>
-              <Link href="/apply">Register as a tutor</Link>
-            </li>
-            <li>
-              <Link href="/#steps">How it works</Link>
-            </li>
-            <li>
-              <Link href="/#faq">Questions</Link>
-            </li>
-            <li>
-              <Link href="/#contact">Find us</Link>
-            </li>
+            {t.links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
           </ul>
           <ul className="hl-footer__contact">
             <li>
@@ -111,10 +122,18 @@ export function PublicShell({
           <p>
             © {year} {settings.agencyName}
           </p>
+          <p className="hl-footer__designer">
+            {t.designedBy}{" "}
+            <a href={DESIGNER_URL} target="_blank" rel="noopener">
+              {t.designer}
+            </a>
+          </p>
           <a href={COMPANY.website} target="_blank" rel="noopener" className="hl-footer__owner">
             <Image src={COMPANY.logo} alt="Asva" width={2170} height={725} sizes="96px" />
             <span>
-              A service of <strong>{COMPANY.name}</strong>
+              {t.servicePre}
+              <strong>{COMPANY.name}</strong>
+              {t.servicePost}
             </span>
           </a>
         </div>
