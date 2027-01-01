@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Page-wide motion for the public site:
- *  - scroll reveals (rise, zoom, flip, slide) with a stagger between siblings
+ *  - scroll reveals (rise, flip, slide) with a stagger between siblings
  *  - 3D tilt that follows the pointer on cards and photos
  *  - parallax on the hero photo
  *  - a yellow scroll-progress bar at the top
@@ -17,10 +17,9 @@ const REVEALS: [selector: string, variant: string][] = [
   [".hl-nepali__grid > div > p, .hl-nepali__calls, .hl-nepali__en", "rise"],
   [".hl-why__card", "flip"],
   [".hl-why__cta, .hl-hero__cta", "rise"],
-  [".hl-duo > .hl-photo, .hl-gallery__item, .hl-nepali__photo, .hl-band__photo", "zoom"],
   [".hl-infocard", "right"],
-  [".hl-areas__chips li", "pop"],
-  [".hl-areas__map", "rise"],
+  [".hl-finder__panel", "left"],
+  [".hl-areas__map", "right"],
   [".hl-stat__inner > *", "pop"],
   [".hl-steps li, .hl-faq__list details, .hl-find li", "left"],
   [".hl-composer", "right"],

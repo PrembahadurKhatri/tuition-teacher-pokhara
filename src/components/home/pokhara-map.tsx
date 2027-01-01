@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/lang";
+import { ZONE_OF } from "@/lib/areas";
 
 /**
  * Illustrated map of Pokhara Metropolitan City, from Hemja and Kaskikot in the
@@ -30,39 +31,8 @@ const PLACES: Place[] = [
   { en: "Shishuwa", ne: "शिशुवा", x: 600, y: 346 },
 ];
 
-/** Every area shown as a chip next to the map (more than fit on the map itself). */
-export const AREAS: { en: string; ne: string }[] = [
-  { en: "Lakeside", ne: "लेकसाइड" },
-  { en: "Baidam", ne: "बैदाम" },
-  { en: "Damside", ne: "डेमसाइड" },
-  { en: "Pardi", ne: "पार्दी" },
-  { en: "Birauta", ne: "बिरौटा" },
-  { en: "Chhorepatan", ne: "छोरेपाटन" },
-  { en: "Pumdi Bhumdi", ne: "पुम्दीभुम्दी" },
-  { en: "Sarangkot", ne: "सराङकोट" },
-  { en: "Kaskikot", ne: "कास्कीकोट" },
-  { en: "Hemja", ne: "हेम्जा" },
-  { en: "Lamachaur", ne: "लामाचौर" },
-  { en: "Batulechaur", ne: "बाटुलेचौर" },
-  { en: "Bhalam", ne: "भलाम" },
-  { en: "Bagar", ne: "बगर" },
-  { en: "Bhimkalipatan", ne: "भीमकालीपाटन" },
-  { en: "Mahendrapul", ne: "महेन्द्रपुल" },
-  { en: "New Road", ne: "न्युरोड" },
-  { en: "Chipledhunga", ne: "चिप्लेढुंगा" },
-  { en: "Nadipur", ne: "नदीपुर" },
-  { en: "Ramghat", ne: "रामघाट" },
-  { en: "Srijana Chowk", ne: "सृजनाचोक" },
-  { en: "Prithvi Chowk", ne: "पृथ्वीचोक" },
-  { en: "Amarsingh Chowk", ne: "अमरसिंहचोक" },
-  { en: "Matepani", ne: "मातेपानी" },
-  { en: "Rambazar", ne: "रामबजार" },
-  { en: "Kundahar", ne: "कुँडहर" },
-  { en: "Chauthe", ne: "चौथे" },
-  { en: "Talchowk", ne: "तालचोक" },
-  { en: "Shishuwa", ne: "शिशुवा" },
-  { en: "Begnas", ne: "बेगनास" },
-];
+
+const slug = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 
 const OFFICE = { x: 282, y: 300, en: ["Our office", "New Road"], ne: ["हाम्रो कार्यालय", "न्युरोड"] };
 
@@ -130,7 +100,14 @@ export function PokharaMap({ lang, label }: { lang: Lang; label: string }) {
       {PLACES.map((p) => {
         const left = p.side === "left";
         return (
-          <g key={p.en} className="hl-map__place" transform={`translate(${p.x} ${p.y})`}>
+          <g
+            key={p.en}
+            className="hl-map__place"
+            data-place={slug(p.en)}
+            data-zone={ZONE_OF[slug(p.en)]}
+            transform={`translate(${p.x} ${p.y})`}
+          >
+            <circle className="hl-map__ring" r="5" />
             <circle r="5" />
             <text x={left ? -10 : 10} y="4.5" textAnchor={left ? "end" : "start"}>
               {name(p)}
@@ -146,7 +123,7 @@ export function PokharaMap({ lang, label }: { lang: Lang; label: string }) {
       </g>
 
       {/* our office */}
-      <g className="hl-map__office" transform={`translate(${OFFICE.x} ${OFFICE.y})`}>
+      <g className="hl-map__office" data-place="office" data-zone="centre" transform={`translate(${OFFICE.x} ${OFFICE.y})`}>
         <circle className="hl-map__pulse" r="16" />
         <path d="M0 5C-7 -1 -10 -6 -10 -11A10 10 0 0 1 10 -11C10 -6 7 -1 0 5Z" transform="translate(0 -3)" />
         <circle cy="-14" r="3.5" className="hl-map__office-dot" />
