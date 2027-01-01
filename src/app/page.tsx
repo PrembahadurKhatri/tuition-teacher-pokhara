@@ -309,7 +309,7 @@ export default async function HomePage() {
           </ul>
           <a
             className="hl-btn hl-btn--blue"
-            href="https://www.google.com/maps/search/?api=1&query=Pokhara%2C%20Nepal"
+            href="https://maps.google.com/?cid=7915495835634315922"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -319,9 +319,11 @@ export default async function HomePage() {
         </div>
         <div className="hl-find__map">
           <iframe
-            title="Map of Pokhara"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=83.925%2C28.180%2C84.045%2C28.250&layer=mapnik&marker=28.2096%2C83.9856"
+            title="Map: Asva Lab Pvt. Ltd., Pokhara"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4266.207000245579!2d83.98442891175787!3d28.222468075789855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399595148b24d84b%3A0x6dd97d8640113292!2sAsva%20Lab%20Pvt.%20Ltd.!5e1!3m2!1sen!2snp!4v1798797771841!5m2!1sen!2snp"
+            allowFullScreen
             loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
           />
         </div>
       </section>
