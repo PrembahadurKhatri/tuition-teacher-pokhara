@@ -1,4 +1,6 @@
 import { FACEBOOK_URL, TIKTOK_URL } from "@/lib/constants";
+import { socialCopy } from "@/lib/copy";
+import type { Lang } from "@/lib/lang";
 
 /** Facebook "f" mark (lucide no longer ships brand icons). */
 export function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -43,37 +45,39 @@ function FollowCard({
 }
 
 /** "Follow us on Facebook" call-out for tutors on the public pages. */
-export function FacebookFollow() {
+export function FacebookFollow({ lang = "en" }: { lang?: Lang }) {
+  const t = socialCopy(lang);
   return (
     <FollowCard
       href={FACEBOOK_URL}
       tone="facebook"
-      title="Follow us on Facebook"
-      text="New tuition vacancies are posted on our page first."
+      title={t.fbTitle}
+      text={t.fbText}
       icon={<FacebookIcon />}
     />
   );
 }
 
 /** "Follow us on TikTok" call-out. */
-export function TikTokFollow() {
+export function TikTokFollow({ lang = "en" }: { lang?: Lang }) {
+  const t = socialCopy(lang);
   return (
     <FollowCard
       href={TIKTOK_URL}
       tone="tiktok"
-      title="Follow us on TikTok"
-      text="Tips, updates and new vacancies for tutors in Pokhara."
+      title={t.ttTitle}
+      text={t.ttText}
       icon={<TikTokIcon />}
     />
   );
 }
 
 /** Facebook, then TikTok below it. */
-export function SocialFollow({ className }: { className?: string }) {
+export function SocialFollow({ className, lang = "en" }: { className?: string; lang?: Lang }) {
   return (
     <div className={`st-social ${className ?? ""}`}>
-      <FacebookFollow />
-      <TikTokFollow />
+      <FacebookFollow lang={lang} />
+      <TikTokFollow lang={lang} />
     </div>
   );
 }

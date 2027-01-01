@@ -4,6 +4,7 @@ import { buildAgreement } from "@/lib/agreement";
 import { PublicShell } from "@/components/layout/public-shell";
 import { AgreementDocument } from "@/components/agreement/agreement-document";
 import { AgreementSign } from "@/components/forms/agreement-sign";
+import { getLang } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Tutor Service Agreement",
@@ -15,13 +16,13 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function AgreementPage() {
-  const settings = await getSettings();
+  const [settings, lang] = await Promise.all([getSettings(), getLang()]);
   const now = new Date();
   const content = buildAgreement({ agencyName: settings.agencyName, date: now });
   const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kathmandu" }).format(now).replace(/-/g, "");
 
   return (
-    <PublicShell settings={settings}>
+    <PublicShell settings={settings} lang={lang}>
       <div className="ag">
         {/* The final reference number is issued when the tutor signs. */}
         <AgreementDocument content={content} logo={settings.logo} refNo={`TTP/TSA/${ymd}`}>

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Clock, Lock, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Clock, Laptop, Lock, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { getSettings } from "@/lib/data/settings";
 import { PublicShell } from "@/components/layout/public-shell";
 import { ApplyForm } from "@/components/forms/apply-form";
 import { SocialFollow } from "@/components/layout/social";
 import { contactFrom } from "@/lib/contact";
+import { getLang } from "@/lib/i18n";
+import { applyCopy } from "@/lib/copy";
 
 export const metadata: Metadata = {
   title: "Register as a Tutor",
@@ -15,24 +17,15 @@ export const metadata: Metadata = {
 // Heading/description come from admin settings, so render per request.
 export const dynamic = "force-dynamic";
 
-const perks = [
-  { icon: Clock, text: "About a minute on your phone" },
-  { icon: MapPin, text: "Tuition near where you live" },
-  { icon: Lock, text: "Your details and CV stay private" },
-];
-
-const steps = [
-  { title: "Submit once", text: "A few quick details and your CV." },
-  { title: "We review", text: "Our team keeps your profile on file." },
-  { title: "We call you", text: "When a matching tuition opens up." },
-];
+const PERK_ICONS = [Clock, MapPin, Laptop, Lock];
 
 export default async function ApplyPage() {
-  const settings = await getSettings();
+  const [settings, lang] = await Promise.all([getSettings(), getLang()]);
   const contact = contactFrom(settings);
+  const t = applyCopy(lang);
 
   return (
-    <PublicShell settings={settings}>
+    <PublicShell settings={settings} lang={lang}>
       <section className="hl-page-hero" aria-labelledby="apply-title">
         <Image
           src="/photos/pokhara-valley.webp"
@@ -44,16 +37,19 @@ export default async function ApplyPage() {
         />
         <div className="hl-wrap">
           <h1 id="apply-title" className="hl-display">
-            {settings.applicationHeading}
+            {t.heading ?? settings.applicationHeading}
           </h1>
-          <p>{settings.applicationDescription}</p>
+          <p>{t.description ?? settings.applicationDescription}</p>
           <ul className="hl-page-hero__perks">
-            {perks.map((p) => (
-              <li key={p.text}>
-                <p.icon aria-hidden />
-                {p.text}
-              </li>
-            ))}
+            {t.perks.map((text, i) => {
+              const Icon = PERK_ICONS[i];
+              return (
+                <li key={text}>
+                  <Icon aria-hidden />
+                  {text}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
@@ -62,24 +58,24 @@ export default async function ApplyPage() {
         <section className="hl-sheet" aria-label="Tutor registration form">
           <header className="hl-sheet__head">
             <div>
-              <h2>Your application</h2>
-              <p>Fields marked * are required.</p>
+              <h2>{t.sheetTitle}</h2>
+              <p>{t.sheetNote}</p>
             </div>
             <span className="hl-sheet__badge">
               <ShieldCheck aria-hidden />
-              Secure
+              {t.secure}
             </span>
           </header>
           <div className="hl-sheet__body">
-            <ApplyForm />
+            <ApplyForm lang={lang} />
           </div>
         </section>
 
         <aside className="hl-aside">
           <div className="hl-aside__card">
-            <h2>What happens next</h2>
+            <h2>{t.nextTitle}</h2>
             <ol>
-              {steps.map((s) => (
+              {t.steps.map((s) => (
                 <li key={s.title}>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
@@ -88,14 +84,14 @@ export default async function ApplyPage() {
             </ol>
           </div>
           <div className="hl-aside__call">
-            <h2>Questions first?</h2>
-            <p>Call us before you apply. We&apos;re happy to explain how it works.</p>
+            <h2>{t.askTitle}</h2>
+            <p>{t.askText}</p>
             <a className="hl-btn hl-btn--sun" href={`tel:${contact.tel}`}>
               <Phone aria-hidden />
-              Call {contact.phone}
+              {t.call} {contact.phone}
             </a>
           </div>
-          <SocialFollow />
+          <SocialFollow lang={lang} />
         </aside>
       </div>
     </PublicShell>
