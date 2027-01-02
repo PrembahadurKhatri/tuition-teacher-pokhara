@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Toaster } from "sonner";
 import "./globals.css";
+import { PUBLIC_SITE_URL } from "@/lib/constants";
 
 // One typeface across the whole product: Geist. Self-hosted rather than fetched
 // through next/font/google, which downloads from Google at build time: that
@@ -32,14 +33,46 @@ const mukta = localFont({
   preload: false,
 });
 
+const SITE_DESCRIPTION =
+  "Tuition Teacher Pokhara finds experienced home tutors across Pokhara, from Nursery to Bachelor: Maths, Science, English, Accountancy and more. Home or online classes, with a free demo class.";
+
 export const metadata: Metadata = {
-  title: { default: "Tuition Teacher Pokhara", template: "%s · Tuition Teacher Pokhara" },
-  description: "Register as a tutor with Tuition Teacher Pokhara — a trusted tuition agency in Pokhara, Nepal.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
+  // Canonical site address: the same on every host, so search engines index one copy.
+  metadataBase: new URL(PUBLIC_SITE_URL),
+  title: {
+    default: "Home Tuition Teachers in Pokhara | Tuition Teacher Pokhara",
+    template: "%s · Tuition Teacher Pokhara",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: "Tuition Teacher Pokhara",
+  keywords: [
+    "tuition teacher Pokhara",
+    "home tuition Pokhara",
+    "home tutor Pokhara",
+    "private tutor Pokhara",
+    "online tuition Nepal",
+    "SEE tuition Pokhara",
+    "+2 tuition Pokhara",
+    "math tutor Pokhara",
+    "science tutor Pokhara",
+    "tuition in Pokhara",
+    "पोखरा ट्युसन शिक्षक",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "Tuition Teacher Pokhara",
+    locale: "en_US",
+    alternateLocale: ["ne_NP"],
+    url: "/",
+    title: "Home Tuition Teachers in Pokhara | Tuition Teacher Pokhara",
+    description: SITE_DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#20467a",
+  themeColor: "#1b27b4",
   width: "device-width",
   initialScale: 1,
 };

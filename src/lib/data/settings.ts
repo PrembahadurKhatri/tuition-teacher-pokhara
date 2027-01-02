@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache, revalidateTag } from "next/cache";
 import { connectDB } from "../mongodb";
 import { Settings } from "@/models/Settings";
 import { DEFAULT_SETTINGS, PUBLIC_SITE_URL, type AgencySettings } from "../constants";
@@ -12,7 +13,7 @@ const globalForSettings = globalThis as unknown as {
   __ttpSettings?: { value: AgencySettings; expires: number; pending?: Promise<AgencySettings> };
 };
 
-async function loadSettings(): Promise<AgencySettings> {
+async function readSettingsFromDb(): Promise<AgencySettings> {
   await connectDB();
   const doc = await Settings.findOne({ key: "global" }).lean();
   if (!doc) return { ...DEFAULT_SETTINGS };
@@ -27,6 +28,15 @@ async function loadSettings(): Promise<AgencySettings> {
     publicApplicationUrl: doc.publicApplicationUrl ?? "",
   };
 }
+
+// Persistent cache (Next data cache): shared across server instances and kept
+// across cold starts, so a fresh serverless instance renders the public pages
+// without waiting for a MongoDB connection. Saving settings revalidates it.
+const SETTINGS_TAG = "settings";
+const loadSettings = unstable_cache(readSettingsFromDb, ["agency-settings"], {
+  tags: [SETTINGS_TAG],
+  revalidate: 300,
+});
 
 export async function getSettings(): Promise<AgencySettings> {
   const cached = globalForSettings.__ttpSettings;
@@ -57,6 +67,11 @@ export async function getSettings(): Promise<AgencySettings> {
 /** Call after settings are saved so the next read hits the database. */
 export function invalidateSettings() {
   delete globalForSettings.__ttpSettings;
+  try {
+    revalidateTag(SETTINGS_TAG, { expire: 0 });
+  } catch (err) {
+    console.error("Failed to revalidate settings cache", err);
+  }
 }
 
 /**

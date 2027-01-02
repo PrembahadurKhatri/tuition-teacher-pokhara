@@ -12,6 +12,12 @@ import { applyCopy } from "@/lib/copy";
 export const metadata: Metadata = {
   title: "Register as a Tutor",
   description: "Join Tuition Teacher Pokhara. Submit your details and CV to become part of our tutor network.",
+  alternates: { canonical: "/apply" },
+  openGraph: {
+    url: "/apply",
+    title: "Register as a Tutor · Tuition Teacher Pokhara",
+    description: "Teach in Pokhara: submit your details and CV to join our tutor network.",
+  },
 };
 
 // Heading/description come from admin settings, so render per request.
