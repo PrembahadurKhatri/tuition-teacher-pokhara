@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /agreement
+Disallow: /application-success
+
+Host: https://tuition-teacher-pokhara.vercel.app
+Sitemap: https://tuition-teacher-pokhara.vercel.app/sitemap.xml

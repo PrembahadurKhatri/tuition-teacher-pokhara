@@ -38,5 +38,9 @@
   "/api/uploads/logo/route": "/api/uploads/logo",
   "/apple-icon.png/route": "/apple-icon.png",
   "/icon.png/route": "/icon.png",
-  "/page": "/"
+  "/manifest.webmanifest/route": "/manifest.webmanifest",
+  "/opengraph-image.jpg/route": "/opengraph-image.jpg",
+  "/page": "/",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml"
 }

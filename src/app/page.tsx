@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image, { getImageProps } from "next/image";
 import {
@@ -25,13 +26,29 @@ import { WhatsAppIcon } from "@/components/home/whatsapp-icon";
 import { Ridge } from "@/components/layout/ridge";
 import { PokharaMap } from "@/components/home/pokhara-map";
 import { AreaFinder } from "@/components/home/area-finder";
-import { DEMO_FREE_DAYS, FACEBOOK_URL, TIKTOK_URL } from "@/lib/constants";
+import { COMPANY, DEMO_FREE_DAYS, FACEBOOK_URL, PUBLIC_SITE_URL, TIKTOK_URL } from "@/lib/constants";
+import { AREAS } from "@/lib/areas";
 import { contactFrom, whatsappLink } from "@/lib/contact";
 import { getLang } from "@/lib/i18n";
 import { homeCopy } from "@/lib/copy";
 import { toNepaliDigits } from "@/lib/lang";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+/** Structured data for search engines: the local business and its FAQ. */
+function JsonLd({ data }: { data: object }) {
+  return (
+    <script
+      type="application/ld+json"
+      // JSON.stringify output with "<" escaped cannot break out of the script tag.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
 
 /**
  * Snowflakes for the hero (Machhapuchhre is behind it). Positions, sizes and
@@ -88,9 +105,60 @@ export default async function HomePage() {
   const contact = contactFrom(settings);
   const t = homeCopy(lang, settings.agencyName, DEMO_FREE_DAYS);
   const waParent = whatsappLink(contact, t.hero.waText);
+  // Search engines read the English copy (crawlers carry no language cookie).
+  const en = lang === "en" ? t : homeCopy("en", settings.agencyName, DEMO_FREE_DAYS);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["EducationalOrganization", "LocalBusiness"],
+        "@id": `${PUBLIC_SITE_URL}/#business`,
+        name: settings.agencyName,
+        description:
+          "Home and online tuition in Pokhara, Nepal, from Nursery to Bachelor. Experienced tutors for Maths, Science, English, Accountancy and all subjects, with a free demo class.",
+        url: `${PUBLIC_SITE_URL}/`,
+        logo: `${PUBLIC_SITE_URL}/logo.png`,
+        image: `${PUBLIC_SITE_URL}/opengraph-image.jpg`,
+        telephone: contact.phones.map((p) => p.tel),
+        email: contact.email,
+        priceRange: "Rs",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Pokhara",
+          addressRegion: "Gandaki Province",
+          addressCountry: "NP",
+        },
+        geo: { "@type": "GeoCoordinates", latitude: 28.2224, longitude: 83.9844 },
+        hasMap: COMPANY.mapUrl,
+        areaServed: [
+          { "@type": "City", name: "Pokhara" },
+          ...AREAS.map((a) => ({ "@type": "Place", name: `${a.en}, Pokhara` })),
+        ],
+        knowsLanguage: ["en", "ne"],
+        sameAs: [FACEBOOK_URL, TIKTOK_URL],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${PUBLIC_SITE_URL}/#website`,
+        url: `${PUBLIC_SITE_URL}/`,
+        name: settings.agencyName,
+        inLanguage: ["en", "ne"],
+        publisher: { "@id": `${PUBLIC_SITE_URL}/#business` },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: en.faq.items.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
 
   return (
     <PublicShell settings={settings} lang={lang} overlay>
+      <JsonLd data={structuredData} />
       {/* ── hero ─────────────────────────────── */}
       <section className="hl-hero" aria-labelledby="hero-title">
         <HeroPhoto />
