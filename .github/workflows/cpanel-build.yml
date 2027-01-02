@@ -54,10 +54,12 @@ jobs:
             git rm -rf --quiet . || true
           fi
 
+      # "/node_modules" skips only the top-level folder. .next/node_modules
+      # must be copied: the build loads mongoose and cloudinary through it.
       - name: Copy the source and the build
         run: |
           rsync -a --delete \
-            --exclude .git --exclude node_modules --exclude .next/cache \
+            --exclude .git --exclude /node_modules --exclude .next/cache \
             src/ deploy/
 
       - name: Commit and push
